@@ -97,46 +97,6 @@
     gap: 0.5rem;
     flex-shrink: 0;
 
-    .text-size {
-      display: flex;
-      align-items: center;
-      gap: 3px;
-      border: none;
-      margin: 0;
-      padding: 0;
-
-      button {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 36px;
-        height: 36px;
-        min-width: 36px;
-        min-height: 36px;
-        padding: 0;
-        border: 1px solid var(--border-color);
-        border-radius: 6px;
-        background: transparent;
-        color: var(--text-color-light);
-        font-family: var(--font-ui);
-        font-size: 0.85rem;
-        font-weight: 600;
-        cursor: pointer;
-        transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
-
-        &[aria-pressed="true"] {
-          color: var(--accent-color);
-          background-color: var(--soft-color);
-          border-color: var(--accent-color);
-        }
-
-        &:hover:not([aria-pressed="true"]) {
-          color: var(--text-color);
-          background-color: var(--surface-color);
-        }
-      }
-    }
-
     .back_btn,
     .theme_btn,
     .print_btn,
@@ -171,12 +131,6 @@
           outline: 2px solid var(--accent-color);
           outline-offset: 2px;
         }
-      }
-    }
-
-    @media screen and (max-width: 768px) {
-      .text-size {
-        display: none;
       }
     }
 

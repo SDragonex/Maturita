@@ -4,6 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-site-verification" content="Z3MCNlM8JOHpfQW6532coh0Uhu5f9SuElZEMO5NQuwc">
   <title>{% block title %}{{ config.title }}{% endblock title %}</title>
   <link rel="canonical" href="{% block canonical %}{{ config.base_url }}/{% endblock canonical %}">
 
@@ -82,12 +83,6 @@
         <pagefind-searchbox id="search" placeholder="Hledat v přípravě…" hide-shortcut></pagefind-searchbox>
       </div>
       <div class="controls">
-        <fieldset class="text-size" aria-label="Velikost písma učiva">
-          <legend class="sr-only">Velikost písma učiva</legend>
-          <button type="button" data-size="18" onclick="setReadingSize(18)" aria-pressed="true" aria-label="Základní velikost textu 18 px" title="Velikost textu 18 px">18</button>
-          <button type="button" data-size="20" onclick="setReadingSize(20)" aria-pressed="false" aria-label="Střední velikost textu 20 px" title="Velikost textu 20 px">20</button>
-          <button type="button" data-size="22" onclick="setReadingSize(22)" aria-pressed="false" aria-label="Větší velikost textu 22 px" title="Velikost textu 22 px">22</button>
-        </fieldset>
         <div class="appearance_btn">
           <button type="button" id="reading-toggle" onclick="openReadingDialog()" aria-label="Vzhled a čtení" title="Nastavení vzhledu a čtení">
             <i class="fa-solid fa-sliders" aria-hidden="true"></i>
@@ -437,7 +432,7 @@
 
     try {
       const initialSize = localStorage.getItem('reading-size') || '18';
-      document.querySelectorAll('.text-size button').forEach(btn => {
+      document.querySelectorAll('.size-choices button').forEach(btn => {
         btn.setAttribute('aria-pressed', String(btn.dataset.size === initialSize));
       });
     } catch (_) {}

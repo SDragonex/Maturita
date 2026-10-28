@@ -55,13 +55,83 @@
     }
   }
 
+  let isManualScroll = false;
+  let manualTimer = null;
+
+  tocLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      try {
+        const hash = new URL(link.href, window.location.href).hash;
+        if (hash && hash.length > 1) {
+          const id = decodeURIComponent(hash.slice(1));
+          const el = document.getElementById(id);
+          if (el) {
+            setActive(el);
+            isManualScroll = true;
+            clearTimeout(manualTimer);
+            manualTimer = setTimeout(() => {
+              isManualScroll = false;
+            }, 800);
+          }
+        }
+      } catch (_) {}
+    });
+  });
+
+  if (window.location.hash && window.location.hash.length > 1) {
+    try {
+      const initId = decodeURIComponent(window.location.hash.slice(1));
+      const initEl = document.getElementById(initId);
+      if (initEl && linkMap.has(initEl)) {
+        setActive(initEl);
+        isManualScroll = true;
+        manualTimer = setTimeout(() => {
+          isManualScroll = false;
+        }, 800);
+      }
+    } catch (_) {}
+  }
+
   let ticking = false;
   function updateScrollSpy() {
-    const offset = 120; // topbar height + comfortable offset
-    const scrollPos = window.scrollY + offset;
+    if (isManualScroll) {
+      ticking = false;
+      return;
+    }
+
+    const docHeight = document.documentElement.scrollHeight;
+    const winHeight = window.innerHeight;
+    const scrollY = window.scrollY;
+    const maxScroll = docHeight - winHeight;
+
+    if (maxScroll <= 10) {
+      setActive(headings[0]);
+      ticking = false;
+      return;
+    }
+
+    // When scrolled to the bottom of the page, activate the last heading
+    if (winHeight + scrollY >= docHeight - 35) {
+      setActive(headings[headings.length - 1]);
+      ticking = false;
+      return;
+    }
+
+    // Dynamic threshold: normally 130px from top.
+    // When near the bottom of the page (remaining scroll < 350px),
+    // expand threshold down so headings that cannot scroll to 130px can activate.
+    const baseThreshold = 130;
+    const remainingScroll = Math.max(0, maxScroll - scrollY);
+    let threshold = baseThreshold;
+    if (remainingScroll < 350) {
+      const factor = (350 - remainingScroll) / 350;
+      threshold = baseThreshold + factor * (winHeight * 0.7 - baseThreshold);
+    }
+
     let current = null;
     for (let i = 0; i < headings.length; i++) {
-      if (headings[i].offsetTop <= scrollPos) {
+      const rect = headings[i].getBoundingClientRect();
+      if (rect.top <= threshold) {
         current = headings[i];
       } else {
         break;
@@ -78,7 +148,9 @@
     }
   }, { passive: true });
 
-  updateScrollSpy();
+  if (!isManualScroll) {
+    updateScrollSpy();
+  }
 })();
 
 // 3. Mobile Navigation Drawer Behavior
