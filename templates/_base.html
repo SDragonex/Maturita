@@ -22,8 +22,10 @@
   <script>
     function readSavedTheme() {
       try {
-        const value = localStorage.getItem("theme");
-        return value === "light" || value === "dark" ? value : null;
+        const pref = localStorage.getItem("theme-pref");
+        if (pref === "system") return null;
+        if (pref === "light" || pref === "dark") return pref;
+        return null;
       } catch (_) { return null; }
     }
     function applyTheme(scheme) {
@@ -86,11 +88,6 @@
         <div class="appearance_btn">
           <button type="button" id="reading-toggle" onclick="openReadingDialog()" aria-label="Vzhled a čtení" title="Nastavení vzhledu a čtení">
             <i class="fa-solid fa-sliders" aria-hidden="true"></i>
-          </button>
-        </div>
-        <div class="theme_btn">
-          <button type="button" class="theme-button" onclick="toggleTheme()" aria-label="Přepnout motiv" title="Přepnout motiv">
-            <i class="fas fa-moon" id="theme-icon" aria-hidden="true"></i>
           </button>
         </div>
         <div class="print_btn">
@@ -272,7 +269,7 @@
     }
 
     function syncThemeChoices(activePref) {
-      const pref = activePref || (readSavedTheme() || 'system');
+      const pref = activePref || (localStorage.getItem('theme-pref') || 'system');
       ['system', 'light', 'dark'].forEach(k => {
         const btn = document.getElementById('theme-choice-' + k);
         if (btn) btn.setAttribute('aria-pressed', String(k === pref));
@@ -281,21 +278,19 @@
 
     function setThemePreference(pref) {
       if (pref === 'system') {
-        try { localStorage.removeItem('theme'); } catch (_) {}
+        try {
+          localStorage.setItem('theme-pref', 'system');
+          localStorage.removeItem('theme');
+        } catch (_) {}
         applyTheme(systemScheme());
-        updateThemeIcon(systemScheme());
       } else {
+        try {
+          localStorage.setItem('theme-pref', pref);
+          localStorage.setItem('theme', pref);
+        } catch (_) {}
         applyTheme(pref);
-        try { localStorage.setItem('theme', pref); } catch (_) {}
-        updateThemeIcon(pref);
       }
       syncThemeChoices(pref);
-    }
-
-    function toggleTheme() {
-      const current = document.documentElement.style.colorScheme === 'dark' ? 'dark' : 'light';
-      const next = current === 'dark' ? 'light' : 'dark';
-      setThemePreference(next);
     }
 
     function setReadingSize(size) {
@@ -422,11 +417,10 @@
       });
     });
 
-    updateThemeIcon(document.documentElement.style.colorScheme);
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-      if (!readSavedTheme()) {
+      const pref = localStorage.getItem('theme-pref');
+      if (!pref || pref === 'system') {
         applyTheme(systemScheme());
-        updateThemeIcon(systemScheme());
       }
     });
 
