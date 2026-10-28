@@ -16,7 +16,7 @@ pdf = "MZ-AJ.pdf"
 > Cílová příprava: **jaro a podzim 2027**
 > SŠTE Brno, Olomoucká
 
-📄 [Školní témata 2026 – PDF](../../MZ-AJ.pdf)
+[Školní témata 2026 – PDF](../../MZ-AJ.pdf)
 
 ---
 

@@ -19,8 +19,8 @@
 <div class="top">
 <div class="prototype-strip">Návrh rozhraní · ukázka formátování</div>
 <header class="site-head">
-<div class="head-left"><button class="menu-button" id="open-menu" aria-label="Otevřít navigaci" aria-controls="mobile-menu" aria-haspopup="dialog">☰</button><a class="brand" href="http://127.0.0.1:8765/Maturita/">MATURITA</a></div>
-<div class="controls"><fieldset class="text-size"><legend class="sr-only">Velikost textu učiva</legend><button type="button" data-size="18" aria-pressed="true" aria-label="Velikost textu 18 pixelů">18</button><button type="button" data-size="20" aria-pressed="false" aria-label="Velikost textu 20 pixelů">20</button><button type="button" data-size="22" aria-pressed="false" aria-label="Velikost textu 22 pixelů">22</button></fieldset><button class="theme-button" id="theme-toggle" aria-label="Přepnout na světlý motiv" title="Přepnout na světlý motiv">☀</button></div>
+<div class="head-left"><button class="menu-button" id="open-menu" aria-label="Otevřít navigaci" aria-controls="mobile-menu" aria-haspopup="dialog"></button><a class="brand" href="http://127.0.0.1:8765/Maturita/">MATURITA</a></div>
+<div class="controls"><fieldset class="text-size"><legend class="sr-only">Velikost textu učiva</legend><button type="button" data-size="18" aria-pressed="true" aria-label="Velikost textu 18 pixelů">18</button><button type="button" data-size="20" aria-pressed="false" aria-label="Velikost textu 20 pixelů">20</button><button type="button" data-size="22" aria-pressed="false" aria-label="Velikost textu 22 pixelů">22</button></fieldset><button class="theme-button" id="theme-toggle" aria-label="Přepnout na světlý motiv" title="Přepnout na světlý motiv"></button></div>
 </header>
 </div>
 <div class="layout">
@@ -59,7 +59,7 @@ const themeButton = document.getElementById('theme-toggle');
 themeButton.addEventListener('click', () => {
   const light = root.dataset.theme !== 'light';
   root.dataset.theme = light ? 'light' : 'dark';
-  themeButton.textContent = light ? '☾' : '☀';
+  themeButton.textContent = light ? '' : '';
   const label = light ? 'Přepnout na tmavý motiv' : 'Přepnout na světlý motiv';
   themeButton.setAttribute('aria-label', label); themeButton.title = label;
 });

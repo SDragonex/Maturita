@@ -16,7 +16,7 @@ pdf = "MZ-KNIHY.pdf"
 
 > SŠTE Brno, Olomoucká
 
-📄 [Stáhnout PDF se seznamem](../../MZ-KNIHY.pdf)
+[Stáhnout PDF se seznamem](../../MZ-KNIHY.pdf)
 
 ---
 

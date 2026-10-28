@@ -132,6 +132,12 @@
           <button type="button" data-size="22" onclick="setReadingSize(22)" aria-pressed="false">22 px</button>
         </div>
       </div>
+      <div class="dialog-section">
+        <span class="section-label">Možnosti tisku</span>
+        <button type="button" class="print-dialog-trigger" onclick="closeReadingDialog(); openPrintDialog();">
+          <i class="fa-solid fa-print" aria-hidden="true"></i> Tisk a export do PDF
+        </button>
+      </div>
       <div class="dialog-footer">
         <button type="button" class="reset-btn" onclick="resetAppearance()">Obnovit výchozí hodnoty</button>
         <button type="button" class="close-btn" onclick="closeReadingDialog()">Hotovo</button>

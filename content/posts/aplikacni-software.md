@@ -18,7 +18,7 @@ pdf = "MZ-IT.pdf"
 > Obor: **18-20-M/01 Informační technologie**
 > Cílová příprava: **jaro a podzim 2027**
 
-📄 [Školní témata 2026 – PDF](../../MZ-IT.pdf)
+[Školní témata 2026 – PDF](../../MZ-IT.pdf)
 
 ---
 

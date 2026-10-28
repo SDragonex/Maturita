@@ -73,6 +73,10 @@
       &:hover {
         color: var(--accent-color);
       }
+
+      @media screen and (max-width: 400px) {
+        display: none;
+      }
     }
   }
 
@@ -130,6 +134,12 @@
           outline: 2px solid var(--accent-color);
           outline-offset: 2px;
         }
+      }
+    }
+
+    @media screen and (max-width: 520px) {
+      .print_btn {
+        display: none;
       }
     }
 
@@ -252,6 +262,31 @@ dialog.reading-dialog {
       &:hover:not([aria-pressed="true"]) {
         border-color: var(--text-color-light);
       }
+    }
+  }
+
+  .print-dialog-trigger {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--surface-color);
+    color: var(--text-color);
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+
+    &:hover {
+      border-color: var(--accent-color);
+      background: var(--soft-color);
+      color: var(--accent-color);
     }
   }
 

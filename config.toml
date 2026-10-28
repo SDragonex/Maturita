@@ -25,7 +25,7 @@ build_search_index = false
 #
 
 [markdown]
-render_emoji = true
+render_emoji = false
 github_alerts = true
 bottom_footnotes = true
 
