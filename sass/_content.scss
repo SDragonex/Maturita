@@ -1770,6 +1770,37 @@
         }
     }
 
+    .analysis-downloads {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        margin-block: 0.75rem;
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 2.75rem;
+            padding: 0.45rem 0.85rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            background: var(--surface);
+            color: var(--accent-color);
+            font-family: var(--font-ui);
+            font-weight: 650;
+            text-decoration: none;
+
+            &:hover {
+                border-color: var(--accent-color);
+                text-decoration: underline;
+            }
+
+            &:focus-visible {
+                outline: 2px solid var(--accent-color);
+                outline-offset: 3px;
+            }
+        }
+    }
+
     .intro-body {
         display: flex;
         flex-direction: column;
