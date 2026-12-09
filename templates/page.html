@@ -21,8 +21,10 @@
 {% endblock head %}
 
 {% block content %}
+{% set analysis_page = page.extra.subject == "cjl" and page.extra.analysis_pdf %}
 <article class="content-article{% if page.extra.catalog %} catalog-page{% endif %}">
   <main class="article-content" {% if page.extra.unindexed %}data-pagefind-ignore{% else %}data-pagefind-body{% endif %}>
+    {% if not analysis_page %}
     <nav class="study-breadcrumb" aria-label="Drobečková navigace" data-pagefind-ignore>
       <a href="{{ get_url(path="@/posts/rozcestnik.md") }}">Rozcestník přípravy</a>
       {% if page.components[0] == "aj" %}
@@ -39,8 +41,12 @@
       <span aria-hidden="true">/</span><span>{{ page.title }}</span>
       {% endif %}
     </nav>
+    {% endif %}
     <div class="article-intro-container">
         <div class="intro-header">
+            {% if analysis_page %}
+            <h1 class="heading" data-pagefind-meta="subject[data-study-subject]" data-study-subject="Český jazyk a literatura">{{ page.extra.analysis_title }}</h1>
+            {% else %}
             {% if page.extra.catalog %}
             <p class="eyebrow" data-pagefind-ignore>Katalog · Přehled témat</p>
             {% elif page.extra.unindexed %}
@@ -72,10 +78,19 @@
                 <span class="date">{{ page.date | date(format="%d. %m. %Y") }}</span>
                 {% endif %}
             </div>
+            {% endif %}
         </div>
 
+        {% if analysis_page %}
+        {% set pdf_filename = page.slug ~ ".pdf" %}
+        <div class="analysis-downloads" data-pagefind-ignore>
+            <a href="{{ get_url(path="pdf/rozbory/" ~ pdf_filename) }}" download="{{ page.slug }}-rozbor.pdf" data-analysis-pdf="{{ pdf_filename }}">Stáhnout rozbor (PDF)</a>
+            <a href="{{ get_url(path="pdf/pracovni-listy/" ~ pdf_filename) }}" download="{{ page.slug }}-pracovni-list.pdf" data-worksheet-pdf="{{ pdf_filename }}">Stáhnout pracovní list (PDF)</a>
+        </div>
+        {% endif %}
+
         <div class="intro-body" data-pagefind-ignore>
-            {% if page.description %}
+            {% if page.description and not analysis_page %}
             <p class="lead description">{{ page.description }}</p>
             {% endif %}
 
