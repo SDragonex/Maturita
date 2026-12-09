@@ -40,6 +40,11 @@ jobs:
           sudo install zola /usr/local/bin/zola
           zola --version
 
+      - name: Install PDF renderer
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium --only-shell
+
       - name: Build and validate production site
         run: python -B scripts/build.py
 
