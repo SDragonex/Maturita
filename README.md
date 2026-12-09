@@ -14,7 +14,7 @@ Studijní web pro **jaro a podzim 2027**, SŠTE Brno, Olomoucká, obor 18-20-M/0
 | Počítačové sítě a programování | 26 témat | [Výklad, příklady a otázky](content/posts/site-a-programovani.md) |
 | Maturitní práce | Metodika pro 7 oblastí | [Návrh, realizace, dokumentace a obhajoba](content/posts/maturitni-prace.md) |
 
-Celkem jde o **169 studijních stránek** a společné průvodce. Literární přehledy jsou podkladem pro vlastní četbu a práci s ukázkou; nejsou úplnými rozbory všech vydání a dosud neprošly celoplošnou odbornou revizí učitelem. Modelové osobní odpovědi v AJ jsou fiktivní. Vlastní zadání maturitní práce v projektu není.
+Celkem jde o **169 studijních stránek** a společné průvodce. U 24 literárních děl je rozpracovaný rozbor a cvičný pracovní list. Každý z nich lze stáhnout jako samostatné PDF. Rozbory pracují s konkrétními zdroji a doplňují vlastní četbu. Modelové osobní odpovědi v AJ jsou fiktivní. Vlastní zadání maturitní práce v projektu není.
 
 ## Platnost pro rok 2027
 
@@ -24,17 +24,24 @@ MŠMT stanovilo jarní didaktické testy na **3.–6. května 2027**. Konkrétn�
 
 ## Lokální sestavení
 
-Potřebuješ **Python 3.11 nebo novější, Node.js s npm a Zolu 0.23.4**. CI používá Python 3.12 a Node.js 22. Pagefind je připnutý na verzi 1.5.2 a build jej spouští přes npm; první spuštění vyžaduje připojení k internetu.
+Potřebuješ **Python 3.11 nebo novější, Node.js 20 nebo novější s npm a Zolu 0.23.4**. CI používá Python 3.12 a Node.js 22. Pagefind je připnutý na verzi 1.5.2 a build jej spouští přes npm; první spuštění vyžaduje připojení k internetu.
 
 1. Z [oficiálního vydání Zoly 0.23.4](https://github.com/getzola/zola/releases/tag/v0.23.4) stáhni archiv pro svůj systém.
 2. Na Windows můžeš rozbalit `zola.exe` do `temp/tools/zola/zola.exe`, nastavit `ZOLA_EXE` nebo předat cestu argumentem `--zola`. Skript dále hledá Zolu na `PATH`.
-3. V kořeni repozitáře spusť:
+3. V kořeni repozitáře nainstaluj knihovnu a prohlížeč pro export rozborů do PDF.
+
+```powershell
+npm ci
+npx playwright install chromium --only-shell
+```
+
+4. Spusť sestavení.
 
 ```powershell
 py -3 scripts/build.py
 ```
 
-Příkaz provede testy, kontrolu zdrojového obsahu, kontrolu Zoly, sestavení, indexaci Pagefind a kontrolu vygenerovaných odkazů a souborů. Při chybě se zastaví. Produkční výstup je v ignorované složce `public/` a používá `base_url` z `config.toml`.
+Příkaz provede testy, kontrolu zdrojového obsahu, kontrolu Zoly, sestavení, indexaci Pagefind, export rozborů a pracovních listů do složek `public/pdf/rozbory/` a `public/pdf/pracovni-listy/` a kontrolu vygenerovaných odkazů a souborů. Při chybě se zastaví. Produkční výstup je v ignorované složce `public/` a používá `base_url` z `config.toml`.
 
 Na systémech bez spouštěče `py` použij `python3 scripts/build.py`. Postup i řešení potíží popisuje [údržba a architektura](docs/UDRZBA.md). Výsledky skutečně provedených kontrol jsou odděleně v [protokolu ověření](docs/OVERENI.md).
 
