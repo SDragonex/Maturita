@@ -59,7 +59,8 @@ def main() -> int:
     try:
         zola = find_zola(args.zola)
         npx = shutil.which('npx.cmd' if os.name == 'nt' else 'npx')
-        if not npx:
+        node = shutil.which('node')
+        if not npx or not node:
             raise ValueError('Node.js with npm/npx is required. See README.md.')
         config = tomllib.loads((ROOT / 'config.toml').read_text(encoding='utf-8'))
         base_url = args.base_url or ('http://127.0.0.1:8765/Maturita' if args.preview else config['base_url'])
@@ -71,6 +72,7 @@ def main() -> int:
         run([zola, 'check', '--skip-external-links'])
         run([zola, 'build', '--force', '--base-url', base_url, '--output-dir', str(output)])
         run([npx, '--cache', str(ROOT / 'temp/npm-cache'), '--yes', f'pagefind@{PAGEFIND_VERSION}', '--site', str(output)])
+        run([node, 'scripts/export_pdfs.mjs', str(output), base_url])
         run([sys.executable, '-B', 'scripts/check_site.py', '--site', str(output), '--base-url', base_url])
         print(f'Build and validation passed: {output}', flush=True)
         return 0
