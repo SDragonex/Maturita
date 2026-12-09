@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.check_content import read_page
+from scripts.check_content import check as check_content, read_page
 from scripts.check_site import check
 from scripts.build import output_path
 
@@ -64,6 +64,24 @@ class ValidationTest(unittest.TestCase):
             path.write_text('+++\ntitle = "One"\ntitle = "Two"\n+++\nText', encoding='utf-8')
             with self.assertRaises(ValueError):
                 read_page(path)
+
+    def test_extended_literature_page_requires_work_sheet_and_outline(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder = root / 'content/cjl'
+            folder.mkdir(parents=True)
+            (folder / '06-example.md').write_text(
+                '+++\ntitle = "Example"\nweight = 6\n[extra]\n'
+                'cislo = 6\nsubject = "cjl"\nstatus = "study"\nanalysis_pdf = true\n+++\n'
+                '## Rozbor díla\n### Název a autor\n',
+                encoding='utf-8',
+            )
+            issues = check_content(root)
+            self.assertIn('cjl/06-example.md: missing Cvičný pracovní list', issues)
+            self.assertIn('cjl/06-example.md: missing Znaky směru', issues)
+            self.assertIn('cjl/06-example.md: missing Zdroje a metodika', issues)
+            self.assertIn('cjl/06-example.md: missing analysis_title', issues)
+            self.assertNotIn('cjl/06-example.md: missing Rozsah četby', issues)
 
     def test_build_cannot_overwrite_sources(self):
         for target in ['content', '.', 'temp', '../Maturita-other', 'temp/tools', 'temp/tools/zola', 'temp/npm-cache', 'temp/preview', 'temp/builds', 'temp/builds/../tools']:
