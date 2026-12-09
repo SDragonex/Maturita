@@ -1,8 +1,8 @@
 +++
 title = "Jak připravit rozbor literatury"
-description = "Výběr knih a osnova CERMAT pro budoucí rozbory uměleckého i neuměleckého textu."
+description = "Výběr knih a osnova ústní zkoušky pro rozbor uměleckého a neuměleckého textu."
 date = 2026-09-09
-updated = 2026-09-10
+updated = 2026-12-09
 +++
 
 ## Seznam pro rok 2027
@@ -15,7 +15,7 @@ Osobní seznam nebyl dodán. Web proto neoznačuje žádných dvacet titulů za 
 
 [Obecná struktura ústní zkoušky — PDF](../../obecna-struktura-ustni-zkousky.pdf) je jednostránkový dokument s označením **© 2014 CZVV, verze 1.0**. Obsahuje následující části a dovednosti. Neuvádí časové limity, bodování ani platnost pro maturitu 2027; konkrétní podmínky je třeba ověřit u školy.
 
-Tato osnova bude základem budoucího sjednocení všech rozborů na webu. **Současných 97 literárních přehledů zatím není podle této osnovy přepracováno.** Jejich úprava je odložena na pozdější etapu.
+Podle této osnovy je zpracovaných 24 děl s úplným rozborem a cvičným pracovním listem. Oba materiály si můžeš stáhnout samostatně v PDF z příslušné stránky. V katalogu je celkem 97 literárních děl. [Katalog českého jazyka a literatury](@/posts/cesky-jazyk-literatura.md)
 
 ### Umělecký text — I. část
 
@@ -64,7 +64,7 @@ Tato osnova bude základem budoucího sjednocení všech rozborů na webu. **Sou
 
 Ke knize si připrav její kontext, témata, kompozici a vztahy postav. Rozbor konkrétního výňatku však vyžaduje samotný text: prostředky dolož příkladem a vysvětli jejich účinek. Vypravěče nebo lyrický subjekt nezaměňuj s autorem. Jednotlivé body posuzuj podle druhu textu; například u prózy nevymýšlej veršovou výstavbu.
 
-Neumělecký text se také rozebírá podle konkrétní ukázky. Jeho styl, účel ani souvislost s uměleckým výňatkem nelze předem odvodit z názvu knihy. U budoucích rozborů proto oddělíme obecnou přípravu k dílu od nácviku s vybranými ukázkami; vlastní pracovní list bude označený jako cvičný.
+Neumělecký text se rozebírá podle konkrétní ukázky. V pracovním listu si vyzkoušej určit jeho styl a účel a doložit, jak souvisí s uměleckým výňatkem. Vzorové řešení otevři po své odpovědi. Pracovní listy jsou označené jako cvičné.
 
 ## Sbírky, výbory a cykly
 
