@@ -16,7 +16,7 @@ Původní audit zjistil zástupné texty v AJ a literatuře, chybějící výkla
 | Angličtina | Všech 20 témat má osnovu, slovníček, modelový projev a procvičení | Věcná a jazyková revize, zpřesňování podle školních pracovních listů |
 | Odborné předměty | 26 ASW a 26 PSP témat obsahuje výklad, praktický příklad a otázky; PSP 7 a 21 mají spuštěné ukázky s ověřeným výstupem | Rozšiřovat ověřené příklady o další témata; ověřit datovou vazbu také v okně WPF |
 | Literatura | Všech 97 položek má přehled, rozsah četby, kontext, kompozici, postavy, děj, jazyk a otázky | Revize podle vydání, potvrzení rozsahu výborů a cyklů, rozpracování vlastního výběru 20 knih |
-| Budoucí osnova literatury | Přidané PDF CERMAT/CZVV (2014, verze 1.0) je přečtené a jeho osnova zapsaná v metodice | **Na přání uživatele odloženo:** pozdější přepracování všech 97 rozborů; současné přehledy této osnově dosud nejsou sjednoceny |
+| Rozšířené literární rozbory | První vlna zahrnuje 24 katalogových děl s rozborem, cvičným pracovním listem a dvěma PDF | Dalších 73 položek má dosavadní studijní přehled |
 | Maturitní práce | Metodika od zadání po obhajobu, osnova dokumentace a vzor ověření | Doplnit podle skutečného schváleného zadání, vedoucího a školních pokynů |
 | Navigace a dokumentace | Úvod s předměty, přímá navigace, studijní plán, dokumentace a ověření ovládání na počítači i mobilní šířce | Dále ověřovat při změnách šablon; nejde o úplný audit přístupnosti |
 | Technické dokončení | Zola 0.23.4, Pagefind 1.5.2, 22 úspěšných testů a místní sestavení pro produkci, kořen i podcestu | Vzdálené nasazení zatím neprovedeno; výsledky a omezení jsou v `OVERENI.md` |
@@ -38,16 +38,11 @@ Aktuální kontrola zahrnuje 22 testů, tři sestavení, kontrolu odstraněných
 
 Nově dodaný dokument [Obecná struktura ústní zkoušky](../static/obecna-struktura-ustni-zkousky.pdf) je zahrnutý v [metodice](../content/posts/rozbor-literatury.md) a [evidenci obsahu](OBSAH.md). Původní dokument nese rok 2014 a neurčuje platnost pro jaro/podzim 2027; není náhradou aktuálních školních podmínek.
 
-## Odložená etapa — všech 97 literárních rozborů
+## První vlna literárních rozborů
 
-Uživatel výslovně požaduje upravit rozbory podle nového podkladu **až v budoucnu**. Tato etapa se nyní nespouští. Budoucí postup:
+Rozšířený formát je zavedený u 24 katalogových děl ze schválené první vlny. Rozbor k celému dílu a pracovní list ke dvěma ukázkám se zobrazují na stávající stránce knihy a stahují jako dvě PDF. Obsah vychází z osnovy v [metodice](../content/posts/rozbor-literatury.md).
 
-1. Připravit společný formát se třemi částmi analýzy uměleckého textu, literárněhistorickým kontextem a dvěma částmi analýzy neuměleckého textu, přesně podle bodů v metodice.
-2. Oddělit údaje o celém díle od rozboru konkrétního výňatku; nácvik s vlastním uměleckým či neuměleckým textem označit jako cvičný.
-3. Při zpracování jednotlivých titulů ověřit vydání, rozsah četby, fakta a příklady. Nerelevantní body vysvětlit podle druhu textu, nevymýšlet například veršovou výstavbu prózy.
-4. Postupně převést všech 97 přehledů, evidovat skutečně revidované položky a teprve potom aktualizovat pravidla strukturální kontroly.
-
-Dokončení této budoucí etapy nelze odvozovat z nynějšího přidání PDF, úprav metodiky ani počtu existujících přehledů.
+Dalších 73 katalogových položek zachovává dosavadní studijní přehledy. Při případném rozšíření se zkontroluje rozsah četby, zvolí konkrétní vydání a doloží původ výňatků.
 
 ## Další postup podle priority
 
@@ -59,7 +54,7 @@ Z kontroly použitelnosti vycházejí dvě konkrétní další úpravy:
 Průběžné obsahové a provozní kroky:
 
 1. Místní technické ověření je uzavřené v rozsahu protokolu. Při dalších úpravách udržet testy, produkční build, vyhledávání a podporu kořene i podcesty průchozí.
-2. Provádět obsahovou revizi po jednotlivých předmětech. U oprav uvádět konkrétní zdroj, vydání nebo ověřený příklad; automatický validátor nenahrazuje tuto revizi. Hromadné přepracování literárních rozborů podle nové osnovy ponechat do výše uvedené odložené etapy.
+2. Provádět obsahovou revizi po jednotlivých předmětech. U oprav uvádět konkrétní zdroj, vydání nebo ověřený příklad; automatický validátor nenahrazuje tuto revizi.
 3. Po získání školních podkladů 2027 porovnat názvy, číslování, rozsah, kritéria a termíny. Rozdíly promítnout do rozcestníků, témat, validátoru a dokumentace v jedné změně.
 4. Po dodání osobního výběru knih zkontrolovat jeho soulad s potvrzenými pravidly školy a doplnit rozbory konkrétních vydání a ukázek.
 5. Po dodání zadání maturitní práce vytvořit konkrétní harmonogram a kritéria splnění. Stav práce dokládat skutečnými výstupy a testy.
