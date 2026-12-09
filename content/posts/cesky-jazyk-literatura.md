@@ -18,6 +18,8 @@ pdf = "MZ-KNIHY.pdf"
 
 [Stáhnout PDF se seznamem](../../MZ-KNIHY.pdf)
 
+Pro 24 katalogových děl jsou na stránce knihy k dispozici dva soubory PDF. Jeden obsahuje rozbor díla, druhý cvičný pracovní list se dvěma ukázkami a vzorovým řešením.
+
 ---
 
 > [!IMPORTANT]
