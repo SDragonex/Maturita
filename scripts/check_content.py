@@ -14,6 +14,15 @@ SUBJECTS = {
     'psp': (26, 'site-a-programovani', ['Co vysvětlit u zkoušky', 'Praktický příklad', 'Časté chyby', 'Otázky k procvičení']),
 }
 
+ANALYSIS_SECTIONS = ['Rozbor díla', 'Literárněhistorický kontext', 'Cvičný pracovní list', 'Zdroje a metodika']
+ANALYSIS_HEADINGS = [
+    'Název a autor', 'Žánr', 'Téma', 'Motivy', 'Doba a místo děje', 'Kompozice',
+    'Vypravěč', 'Postavy', 'Děj', 'Jazyk a styl', 'Kontext',
+    'Doba vzniku nebo literární období', 'Směr', 'Znaky směru',
+    'Další autorova díla a jejich žánr', 'Umělecký výňatek', 'Neumělecká ukázka',
+    'Otázky', 'Vzorové řešení',
+]
+
 
 def read_page(path: Path) -> tuple[dict, str]:
     text = path.read_text(encoding='utf-8-sig')
@@ -59,8 +68,16 @@ def check(root: Path = ROOT) -> list[str]:
                 errors.append(f'{path}: number/weight/filename mismatch')
             if extra.get('subject') != subject or extra.get('status') != 'study':
                 errors.append(f'{path}: missing study metadata')
-            for heading in headings:
-                if f'## {heading}\n' not in body:
+            required = [('##', heading) for heading in headings]
+            if subject == 'cjl' and extra.get('analysis_pdf') is True:
+                display_title = extra.get('analysis_title')
+                if not isinstance(display_title, str) or not display_title.strip():
+                    errors.append(f'{path}: missing analysis_title')
+                required = [('##', heading) for heading in ANALYSIS_SECTIONS]
+                required += [('###', heading) for heading in ANALYSIS_HEADINGS]
+            lines = set(body.splitlines())
+            for level, heading in required:
+                if f'{level} {heading}' not in lines:
                     errors.append(f'{path}: missing {heading}')
             if len(re.findall(r'\w+', body, re.UNICODE)) < 100:
                 errors.append(f'{path}: insufficient content for a study page')
