@@ -21,7 +21,6 @@
     </nav>
     <div class="article-intro-container">
         <div class="intro-header">
-            <p class="eyebrow" data-pagefind-ignore>Katalog · Přehled témat</p>
             <h1 class="heading">{{ page.title }}</h1>
             <div class="meta-line" data-pagefind-ignore>
                 {% if page.extra.catalog %}
@@ -43,11 +42,11 @@
 
             {% if page.toc and page.extra.toc | default(value=true) %}
             <details class="inline-toc intro-toc" data-pagefind-ignore>
-                <summary class="toc-title">Kategorie a části</summary>
+                <summary class="toc-title">Kategorie</summary>
                 <div class="toc-wrapper">
                 <nav class="toc-links" aria-label="Kategorie v textu">
                     {% for h1 in page.toc %}
-                    <a href="{{ h1.permalink | safe }}">{{ h1.title }}</a>
+                    <a href="#{{ h1.id }}">{{ h1.title }}</a>
                     {% endfor %}
                 </nav>
                 </div>
@@ -56,22 +55,7 @@
         </div>
     </div>
     
-    {% if page.extra.catalog %}
-    <div class="catalog-filter" data-catalog-prefix="{{ get_url(path=page.extra.catalog, trailing_slash=true) }}" data-pagefind-ignore hidden>
-      <div class="catalog-filter-fields">
-        <div class="catalog-query">
-          <label for="catalog-query">Filtrovat tento seznam</label>
-          <input id="catalog-query" type="search" placeholder="Hledat dílo, autora nebo číslo…" autocomplete="off" aria-describedby="catalog-status">
-        </div>
-        <div class="catalog-category" hidden>
-          <label for="catalog-category">Kategorie</label>
-          <select id="catalog-category"><option value="">Všechny kategorie</option></select>
-        </div>
-        <button type="button" class="catalog-clear">Zrušit filtr</button>
-      </div>
-      <p id="catalog-status" role="status" aria-live="polite" aria-atomic="true"></p>
-    </div>
-    {% endif %}
+    {% if page.extra.catalog %}{% include "catalog-filter.html" %}{% endif %}
     {{ page.content | safe }}
 
   </main>
@@ -84,7 +68,7 @@
   <p class="rail-caption">Kategorie</p>
   <nav class="toc-links" aria-label="Kategorie na velké obrazovce">
     {% for h1 in page.toc %}
-    <a href="{{ h1.permalink | safe }}">{{ h1.title }}</a>
+    <a href="#{{ h1.id }}">{{ h1.title }}</a>
     {% endfor %}
   </nav>
 </aside>
