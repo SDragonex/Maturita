@@ -213,13 +213,6 @@ dialog.reading-dialog {
     }
   }
 
-  .dialog-desc {
-    font-size: 0.92rem;
-    color: var(--text-color-light);
-    line-height: 1.5;
-    margin-bottom: 1.25rem;
-  }
-
   .dialog-section {
     margin-bottom: 1.25rem;
 
@@ -296,9 +289,6 @@ dialog.reading-dialog {
     margin-bottom: 1.25rem;
 
     .print-action-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
       text-align: left;
       padding: 0.85rem 1rem;
       border: 1px solid var(--border-color);
@@ -313,13 +303,6 @@ dialog.reading-dialog {
         display: flex;
         align-items: center;
         gap: 0.5rem;
-        margin-bottom: 0.25rem;
-      }
-
-      span {
-        font-size: 0.82rem;
-        color: var(--text-color-light);
-        line-height: 1.4;
       }
 
       &:hover {
