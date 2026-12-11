@@ -1,0 +1,31 @@
+{% component study_toc(sections) %}
+  {% set has_subsections = false %}
+  {% for section in sections %}
+    <a href="#{{ section.id }}">{{ section.title }}</a>
+    {% if section.children %}{% set_global has_subsections = true %}{% endif %}
+  {% endfor %}
+  {% if has_subsections %}
+    <details class="toc-subsections">
+      <summary>Podkapitoly</summary>
+      {% for section in sections %}
+        {% if section.children %}
+          <div class="toc-subsections-group">
+            <p>{{ section.title }}</p>
+            {{<study_subsections sections={section.children}/>}}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </details>
+  {% endif %}
+{% endcomponent study_toc %}
+
+{% component study_subsections(sections) %}
+  <ul>
+    {% for section in sections %}
+    <li>
+      <a href="#{{ section.id }}">{{ section.title }}</a>
+      {% if section.children %}{{<study_subsections sections={section.children}/>}}{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+{% endcomponent study_subsections %}
