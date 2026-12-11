@@ -1,0 +1,25 @@
+<div class="catalog-filter" id="catalog-start" data-catalog-prefix="{{ get_url(path=page.extra.catalog, trailing_slash=true) }}" data-pagefind-ignore hidden>
+  <div class="catalog-filter-fields">
+    <div class="catalog-query">
+      <label for="catalog-query">Filtrovat seznam</label>
+      <input id="catalog-query" type="search" placeholder="{% if page.extra.catalog == 'cjl' %}Dílo, autor nebo číslo…{% else %}Téma nebo číslo…{% endif %}" autocomplete="off" aria-describedby="catalog-status">
+    </div>
+    <div class="catalog-category" hidden>
+      <label for="catalog-category">Kategorie</label>
+      <select id="catalog-category"><option value="">Všechny kategorie</option></select>
+    </div>
+    {% if page.extra.catalog == 'cjl' %}
+    <label class="catalog-worksheet"><input type="checkbox" id="catalog-worksheet"> S pracovním listem</label>
+    <template id="catalog-metadata">
+      {% set subject_section = get_section(path="cjl/_index.md") %}
+      {% for topic in subject_section.pages %}
+      {% if topic.extra.analysis_pdf or topic.extra.search_aliases %}
+      <span data-topic-url="{{ topic.permalink }}"{% if topic.extra.analysis_pdf %} data-worksheet{% endif %}{% if topic.extra.search_aliases %} data-aliases="{{ topic.extra.search_aliases }}"{% endif %}></span>
+      {% endif %}
+      {% endfor %}
+    </template>
+    {% endif %}
+    <button type="button" class="catalog-clear">Zrušit filtr</button>
+  </div>
+  <p id="catalog-status" role="status" aria-live="polite" aria-atomic="true"></p>
+</div>
