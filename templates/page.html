@@ -21,20 +21,26 @@
 {% endblock head %}
 
 {% block content %}
+{% set subject_names = {"aj": "Anglický jazyk", "cjl": "Český jazyk a literatura", "asw": "Aplikační software", "psp": "Sítě a programování"} %}
+{% set subject_catalogs = {"aj": "anglicky-jazyk", "cjl": "cesky-jazyk-literatura", "asw": "aplikacni-software", "psp": "site-a-programovani"} %}
 {% set analysis_page = page.extra.subject == "cjl" and page.extra.analysis_pdf %}
+{% set practice_sections = {"cjl": ["cvicny-pracovni-list", "otazky-k-ustni-odpovedi", "prace-s-vlastni-ukazkou"], "aj": ["obrazek-a-dialog-mini-ukol"], "asw": ["otazky-k-procviceni", "samostatny-ukol"], "psp": ["otazky-k-procviceni", "samostatny-ukol"]} %}
+{% set practice_target = "" %}
+{% if page.extra.subject %}
+    {% for section in page.toc %}
+        {% if section.id in practice_sections[page.extra.subject] %}
+            {% set_global practice_target = section.id %}
+            {% break %}
+        {% endif %}
+    {% endfor %}
+{% endif %}
 <article class="content-article{% if page.extra.catalog %} catalog-page{% endif %}">
-  <main class="article-content" {% if page.extra.unindexed %}data-pagefind-ignore{% else %}data-pagefind-body{% endif %}>
+  <main class="article-content" {% if page.extra.unindexed %}data-pagefind-ignore{% else %}data-pagefind-body{% endif %}{% if page.extra.subject %} data-subject-catalog="{{ get_url(path="@/posts/" ~ subject_catalogs[page.extra.subject] ~ ".md") }}"{% endif %}>
     {% if not analysis_page %}
     <nav class="study-breadcrumb" aria-label="Drobečková navigace" data-pagefind-ignore>
       <a href="{{ get_url(path="@/posts/rozcestnik.md") }}">Rozcestník přípravy</a>
-      {% if page.components[0] == "aj" %}
-      <span aria-hidden="true">/</span><a href="{{ get_url(path="@/posts/anglicky-jazyk.md") }}" data-pagefind-meta="subject">Anglický jazyk</a>
-      {% elif page.components[0] == "cjl" %}
-      <span aria-hidden="true">/</span><a href="{{ get_url(path="@/posts/cesky-jazyk-literatura.md") }}" data-pagefind-meta="subject">Český jazyk a literatura</a>
-      {% elif page.components[0] == "asw" %}
-      <span aria-hidden="true">/</span><a href="{{ get_url(path="@/posts/aplikacni-software.md") }}" data-pagefind-meta="subject">Aplikační software</a>
-      {% elif page.components[0] == "psp" %}
-      <span aria-hidden="true">/</span><a href="{{ get_url(path="@/posts/site-a-programovani.md") }}" data-pagefind-meta="subject">Počítačové sítě a programování</a>
+      {% if page.extra.subject %}
+      <span aria-hidden="true">/</span><a href="{{ get_url(path="@/posts/" ~ subject_catalogs[page.extra.subject] ~ ".md") }}" data-pagefind-meta="subject">{{ subject_names[page.extra.subject] }}</a>
       {% elif page.extra.catalog %}
       <span aria-hidden="true">/</span><span data-pagefind-meta="subject">{{ page.title }}</span>
       {% elif page.extra.unindexed %}
@@ -45,31 +51,12 @@
     <div class="article-intro-container">
         <div class="intro-header">
             {% if analysis_page %}
-            <h1 class="heading" data-pagefind-meta="subject[data-study-subject]" data-study-subject="Český jazyk a literatura">{{ page.extra.analysis_title }}</h1>
+            <h1 class="heading" data-pagefind-meta="subject[data-study-subject]{% if page.extra.search_aliases %}, aliases[data-search-aliases]{% endif %}" data-study-subject="{{ subject_names[page.extra.subject] }}"{% if page.extra.search_aliases %} data-search-aliases="{{ page.extra.search_aliases }}"{% endif %}>{{ page.extra.analysis_title }}</h1>
             {% else %}
-            {% if page.extra.catalog %}
-            <p class="eyebrow" data-pagefind-ignore>Katalog · Přehled témat</p>
-            {% elif page.extra.unindexed %}
-            <p class="eyebrow" data-pagefind-ignore>Design systém · Vzorová referenční stránka</p>
-            {% elif page.extra.subject and page.extra.cislo %}
-            <p class="eyebrow" data-pagefind-ignore>
-              {% if page.extra.subject == "aj" %}AJ · téma {% if page.extra.cislo < 10 %}0{% endif %}{{ page.extra.cislo }}
-              {% elif page.extra.subject == "cjl" %}ČJL · dílo {% if page.extra.cislo < 10 %}0{% endif %}{{ page.extra.cislo }}
-              {% elif page.extra.subject == "asw" %}ASW · téma {% if page.extra.cislo < 10 %}0{% endif %}{{ page.extra.cislo }}
-              {% elif page.extra.subject == "psp" %}PSP · otázka {% if page.extra.cislo < 10 %}0{% endif %}{{ page.extra.cislo }}
-              {% else %}{{ page.extra.subject | upper }} · {% if page.extra.cislo < 10 %}0{% endif %}{{ page.extra.cislo }}
-              {% endif %}
-            </p>
-            {% endif %}
             <h1 class="heading">{{ page.title }}</h1>
+            {% if page.extra.subject != "cjl" and not page.extra.catalog and (page.extra.unindexed or page.updated or page.date) %}
             <div class="meta-line" data-pagefind-ignore>
-                {% if page.extra.subject %}
-                {% set subject_section = get_section(path=page.extra.subject ~ "/_index.md") %}
-                <span class="topic-position">Téma {{ page.extra.cislo }} z {{ subject_section.pages | length }}</span>
-                {% elif page.extra.catalog %}
-                {% set subject_section = get_section(path=page.extra.catalog ~ "/_index.md") %}
-                <span class="topic-position">{{ subject_section.pages | length }} {% if page.extra.catalog == "cjl" %}literárních děl{% else %}témat{% endif %}</span>
-                {% elif page.extra.unindexed %}
+                {% if page.extra.unindexed %}
                 <span class="topic-position">Interní referenční vzor</span>
                 {% endif %}
                 {% if page.updated %}
@@ -79,66 +66,43 @@
                 {% endif %}
             </div>
             {% endif %}
+            {% endif %}
         </div>
 
-        {% if analysis_page %}
-        {% set pdf_filename = page.slug ~ ".pdf" %}
-        <div class="analysis-downloads" data-pagefind-ignore>
+        {% if practice_target or analysis_page %}
+        <div class="study-actions" data-pagefind-ignore>
+            {% if practice_target %}
+            <a class="study-practice-link" href="#{{ practice_target }}">Procvičit na webu</a>
+            {% endif %}
+            {% if analysis_page %}
+            {% set pdf_filename = page.slug ~ ".pdf" %}
             <a href="{{ get_url(path="pdf/rozbory/" ~ pdf_filename) }}" download="{{ page.slug }}-rozbor.pdf" data-analysis-pdf="{{ pdf_filename }}">Stáhnout rozbor (PDF)</a>
             <a href="{{ get_url(path="pdf/pracovni-listy/" ~ pdf_filename) }}" download="{{ page.slug }}-pracovni-list.pdf" data-worksheet-pdf="{{ pdf_filename }}">Stáhnout pracovní list (PDF)</a>
+            {% endif %}
         </div>
         {% endif %}
 
+        {% if not page.extra.catalog %}
         <div class="intro-body" data-pagefind-ignore>
-            {% if page.description and not analysis_page %}
+            {% if page.description and not page.extra.subject %}
             <p class="lead description">{{ page.description }}</p>
             {% endif %}
 
             {% if page.toc and page.extra.toc | default(value=true) %}
             <details class="inline-toc intro-toc" data-pagefind-ignore>
-                <summary class="toc-title">{% if page.extra.catalog %}Kategorie a části{% else %}Obsah tohoto tématu{% endif %}</summary>
+                <summary class="toc-title">Obsah</summary>
                 <div class="toc-wrapper">
                 <nav class="toc-links" aria-label="Obsah tématu v textu">
-                    {% for h1 in page.toc %}
-                    <a href="{{ h1.permalink | safe }}">{{ h1.title }}</a>
-                    {% if h1.children %}
-                    <div class="toc-group">
-                        {% for h2 in h1.children %}
-                        <a href="{{ h2.permalink | safe }}" class="toc-sub">{{ h2.title }}</a>
-                        {% if h2.children %}
-                        <div class="toc-subgroup">
-                            {% for h3 in h2.children %}
-                            <a href="{{ h3.permalink | safe }}" class="toc-sub-sub">{{ h3.title }}</a>
-                            {% endfor %}
-                        </div>
-                        {% endif %}
-                        {% endfor %}
-                    </div>
-                    {% endif %}
-                    {% endfor %}
+                    {{<study_toc sections={page.toc}/>}}
                 </nav>
                 </div>
             </details>
             {% endif %}
         </div>
+        {% endif %}
     </div>
     
-    {% if page.extra.catalog %}
-    <div class="catalog-filter" data-catalog-prefix="{{ get_url(path=page.extra.catalog, trailing_slash=true) }}" data-pagefind-ignore hidden>
-      <div class="catalog-filter-fields">
-        <div class="catalog-query">
-          <label for="catalog-query">Filtrovat tento seznam</label>
-          <input id="catalog-query" type="search" placeholder="Hledat dílo, autora nebo číslo…" autocomplete="off" aria-describedby="catalog-status">
-        </div>
-        <div class="catalog-category" hidden>
-          <label for="catalog-category">Kategorie</label>
-          <select id="catalog-category"><option value="">Všechny kategorie</option></select>
-        </div>
-        <button type="button" class="catalog-clear">Zrušit filtr</button>
-      </div>
-      <p id="catalog-status" role="status" aria-live="polite" aria-atomic="true"></p>
-    </div>
-    {% endif %}
+    {% if page.extra.catalog %}{% include "catalog-filter.html" %}{% endif %}
     {{ page.content | safe }}
     {% if page.extra.subject %}
     <nav class="topic-pagination" aria-label="Další studijní témata" data-pagefind-ignore>
@@ -154,21 +118,9 @@
 {% block right_rail %}
 {% if page.toc and page.extra.toc | default(value=true) %}
 <aside class="right-rail" aria-label="Obsah tématu na této stránce" data-pagefind-ignore>
-  <p class="rail-caption">{% if page.extra.catalog %}Kategorie{% else %}Na této stránce{% endif %}</p>
+  <p class="rail-caption">{% if page.extra.catalog %}Kategorie{% else %}Obsah{% endif %}</p>
   <nav class="toc-links" aria-label="Obsah tématu na velké obrazovce">
-    {% for h1 in page.toc %}
-    <a href="{{ h1.permalink | safe }}">{{ h1.title }}</a>
-    {% if h1.children %}
-      {% for h2 in h1.children %}
-      <a href="{{ h2.permalink | safe }}" class="toc-sub">{{ h2.title }}</a>
-      {% if h2.children %}
-        {% for h3 in h2.children %}
-        <a href="{{ h3.permalink | safe }}" class="toc-sub-sub">{{ h3.title }}</a>
-        {% endfor %}
-      {% endif %}
-      {% endfor %}
-    {% endif %}
-    {% endfor %}
+    {{<study_toc sections={page.toc}/>}}
   </nav>
 </aside>
 {% endif %}
