@@ -57,7 +57,7 @@ def check(site: Path, base_url: str, *, require_search: bool = True) -> list[str
         current_url = urljoin(base_url, relative.removesuffix('index.html') if relative.endswith('/index.html') or relative == 'index.html' else relative)
         if page.has_search:
             settings = page.search_config or {}
-            if urljoin(current_url, settings.get('bundle-path', '')) != urljoin(base_url, 'pagefind/') or urljoin(current_url, settings.get('base-url', '')) != base_url:
+            if urljoin(current_url, settings.get('bundle-path', '')) != urljoin(base_url, 'js/search/') or urljoin(current_url, settings.get('base-url', '')) != base_url:
                 errors.append(f'{relative}: search configuration does not match base_url')
         for link in page.links:
             parsed = urlsplit(urljoin(current_url, link))
@@ -99,8 +99,9 @@ def check(site: Path, base_url: str, *, require_search: bool = True) -> list[str
                 if actual != expected:
                     errors.append(f'{path.relative_to(site)}: incorrect {relation} topic navigation')
     if require_search:
-        for resource in ['pagefind.js', 'pagefind-entry.json', 'pagefind-component-ui.js', 'pagefind-component-ui.css']:
-            if not (site / 'pagefind' / resource).is_file():
+        for resource in ['js/search/pagefind.js', 'pagefind/pagefind.js', 'pagefind/pagefind-entry.json',
+                         'pagefind/pagefind-component-ui.js', 'pagefind/pagefind-component-ui.css']:
+            if not (site / resource).is_file():
                 errors.append(f'Missing search resource: {resource}')
     return sorted(set(errors))
 
