@@ -9,6 +9,28 @@ html[data-pf-theme="dark"] {
   --pf-mark: #fff;
 }
 
+.search-result-subject {
+  display: block;
+  margin: 0.12rem 0;
+  color: var(--pf-text-secondary, var(--text-color-light));
+  font-size: 0.8rem;
+}
+
+.worksheet-excerpts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1rem;
+  margin: 0 0 0.75rem;
+  font-family: var(--font-ui);
+  font-size: var(--meta-size);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+}
+
 .sidebar-nav a[aria-current] {
   color: var(--accent-color);
   background-color: var(--soft-color);
