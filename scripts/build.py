@@ -71,7 +71,8 @@ def main() -> int:
         run([sys.executable, '-B', 'scripts/check_content.py'])
         run([zola, 'check', '--skip-external-links'])
         run([zola, 'build', '--force', '--base-url', base_url, '--output-dir', str(output)])
-        run([npx, '--cache', str(ROOT / 'temp/npm-cache'), '--yes', f'pagefind@{PAGEFIND_VERSION}', '--site', str(output)])
+        run([npx, '--cache', str(ROOT / 'temp/npm-cache'), '--yes', f'pagefind@{PAGEFIND_VERSION}',
+             '--site', str(output), '--include-characters', '#'])
         run([node, 'scripts/export_pdfs.mjs', str(output), base_url])
         run([sys.executable, '-B', 'scripts/check_site.py', '--site', str(output), '--base-url', base_url])
         print(f'Build and validation passed: {output}', flush=True)
