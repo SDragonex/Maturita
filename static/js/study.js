@@ -1,20 +1,32 @@
 "use strict";
 
-// 1. Breadcrumb Subject Active State
+const catalogFilterKeys = ['q', 'cat', 'worksheet'];
+
+// 1. Study subject and return links
 (() => {
-  const subject = document.querySelector('.study-breadcrumb [data-pagefind-meta="subject"]');
+  const article = document.querySelector('[data-subject-catalog]');
+  const subjectUrl = article?.dataset.subjectCatalog;
+  const current = new URL(location.href);
   document.querySelectorAll('.sidebar-nav a').forEach(link => {
-    if (link.href === window.location.origin + window.location.pathname) {
+    if (link.href === current.origin + current.pathname) {
       link.setAttribute('aria-current', 'page');
-    } else if (subject && link.href === subject.href) {
+    } else if (link.href === subjectUrl) {
       link.setAttribute('aria-current', 'true');
     }
+  });
+  const filters = catalogFilterKeys.filter(key => current.searchParams.has(key));
+  if (!article || !filters.length) return;
+  article.querySelectorAll('a[href]').forEach(link => {
+    if (link.href !== subjectUrl && !link.matches('.topic-pagination a')) return;
+    const url = new URL(link.href);
+    filters.forEach(key => url.searchParams.set(key, current.searchParams.get(key)));
+    link.href = url.href;
   });
 })();
 
 // 2. Active Chapter Tracking (Scroll Spy)
 (() => {
-  const tocLinks = document.querySelectorAll('.right-rail .toc-links a, .inline-toc .toc-links a');
+  const tocLinks = document.querySelectorAll('.right-rail .toc-links > a, .inline-toc .toc-links > a');
   if (!tocLinks.length) return;
 
   const headings = [];
@@ -58,7 +70,8 @@
   let isManualScroll = false;
   let manualTimer = null;
 
-  tocLinks.forEach(link => {
+  const sectionLinks = [...tocLinks, ...document.querySelectorAll('a.study-practice-link')];
+  sectionLinks.forEach(link => {
     link.addEventListener('click', () => {
       try {
         const hash = new URL(link.href, window.location.href).hash;
@@ -94,7 +107,9 @@
 
   let ticking = false;
   function updateScrollSpy() {
-    if (isManualScroll) {
+    const visibleHeadings = headings.filter(heading => heading.getClientRects().length &&
+      !heading.closest('details:not([open])'));
+    if (isManualScroll && visibleHeadings.includes(activeEl)) {
       ticking = false;
       return;
     }
@@ -104,15 +119,15 @@
     const scrollY = window.scrollY;
     const maxScroll = docHeight - winHeight;
 
-    if (maxScroll <= 10) {
-      setActive(headings[0]);
+    if (!visibleHeadings.length || maxScroll <= 10) {
+      setActive(visibleHeadings[0] ?? null);
       ticking = false;
       return;
     }
 
     // When scrolled to the bottom of the page, activate the last heading
     if (winHeight + scrollY >= docHeight - 35) {
-      setActive(headings[headings.length - 1]);
+      setActive(visibleHeadings.at(-1));
       ticking = false;
       return;
     }
@@ -129,41 +144,115 @@
     }
 
     let current = null;
-    for (let i = 0; i < headings.length; i++) {
-      const rect = headings[i].getBoundingClientRect();
+    for (const heading of visibleHeadings) {
+      const rect = heading.getBoundingClientRect();
       if (rect.top <= threshold) {
-        current = headings[i];
+        current = heading;
       } else {
         break;
       }
     }
-    setActive(current || headings[0]);
+    setActive(current || visibleHeadings[0]);
     ticking = false;
   }
 
-  window.addEventListener('scroll', () => {
+  function scheduleScrollSpy() {
     if (!ticking) {
       window.requestAnimationFrame(updateScrollSpy);
       ticking = true;
     }
-  }, { passive: true });
+  }
+
+  window.addEventListener('scroll', scheduleScrollSpy, { passive: true });
+  document.querySelector('[data-catalog-prefix]')?.addEventListener('catalog-filtered', scheduleScrollSpy);
 
   if (!isManualScroll) {
     updateScrollSpy();
   }
 })();
 
+// Refer back to both passages while working on the worksheet questions.
+(() => {
+  const worksheet = document.getElementById('cvicny-pracovni-list');
+  const questions = document.getElementById('otazky');
+  const excerpts = ['umelecky-vynatek', 'neumelecka-ukazka'].map(id => document.getElementById(id));
+  if (!worksheet || !questions || excerpts.some(excerpt => !excerpt)) return;
+
+  const nav = document.createElement('nav');
+  nav.className = 'worksheet-excerpts';
+  nav.setAttribute('aria-label', 'Ukázky k otázkám');
+  excerpts.forEach(heading => {
+    const link = document.createElement('a');
+    link.href = `#${heading.id}`;
+    link.textContent = heading.textContent.trim();
+    nav.appendChild(link);
+  });
+  questions.after(nav);
+})();
+
 // 3. Mobile Navigation Drawer Behavior
 (() => {
   const sidebar = document.getElementById('sidebar');
-  if (!sidebar) return;
-  sidebar.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      if (window.matchMedia('(max-width: 960px)').matches && typeof window.toggleSidebar === 'function') {
-        window.toggleSidebar(false);
+  const trigger = document.getElementById('sidebar-toggle');
+  if (!sidebar || !trigger) return;
+
+  const close = sidebar.querySelector('.sidebar-close');
+  const mask = document.getElementById('sidebar-mask');
+  const mobile = matchMedia('(max-width: 960px)');
+  const background = document.querySelectorAll('.skip-link, .page-top, #main, .right-rail');
+  const focusable = [...sidebar.querySelectorAll('button:not([disabled]), a[href]')];
+  let open = false;
+
+  function setOpen(nextOpen) {
+    const wasOpen = open;
+    const sidebarHadFocus = sidebar.contains(document.activeElement);
+    open = nextOpen && mobile.matches;
+    sidebar.classList.toggle('open', open);
+    mask.classList.toggle('open', open);
+    document.documentElement.classList.toggle('study-menu-open', open);
+    trigger.setAttribute('aria-expanded', String(open));
+    sidebar.inert = mobile.matches && !open;
+    background.forEach(element => { element.inert = open; });
+
+    if (open) {
+      sidebar.setAttribute('role', 'dialog');
+      sidebar.setAttribute('aria-modal', 'true');
+      close.focus({ preventScroll: true });
+    } else {
+      sidebar.removeAttribute('role');
+      sidebar.removeAttribute('aria-modal');
+      if (mobile.matches && (wasOpen || sidebarHadFocus)) {
+        trigger.focus({ preventScroll: true });
+      } else if (wasOpen) {
+        sidebar.querySelector('nav a[href]')?.focus({ preventScroll: true });
       }
-    });
+    }
+  }
+
+  trigger.addEventListener('click', () => setOpen(!open));
+  close.addEventListener('click', () => setOpen(false));
+  mask.addEventListener('click', () => setOpen(false));
+  sidebar.addEventListener('click', event => {
+    if (open && event.target.closest('a[href]')) setOpen(false);
   });
+  mobile.addEventListener('change', () => setOpen(false));
+  document.addEventListener('keydown', event => {
+    if (!open) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      setOpen(false);
+    } else if (event.key === 'Tab') {
+      const first = focusable[0];
+      const last = focusable.at(-1);
+      const active = document.activeElement;
+      if (!sidebar.contains(active) || active === (event.shiftKey ? first : last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
+    }
+  }, true);
+  setOpen(false);
 })();
 
 // 4. Catalog Filtering (Literature and subject lists)
@@ -206,6 +295,7 @@
 
   // Find validity alert
   const validityAlert = article.querySelector('blockquote, aside.note');
+  validityAlert?.classList.add('catalog-validity');
 
   // Wrap methodology / criteria elements between validity alert and firstCatalogHeading into details.catalog-rules
   const methodologyElements = [];
@@ -223,7 +313,7 @@
     details.className = 'catalog-rules';
     const summary = document.createElement('summary');
     summary.className = 'catalog-rules-summary';
-    summary.innerHTML = '<i class="fa-solid fa-file-lines" aria-hidden="true"></i> Pravidla a podklady (kritéria výběru, PDF ke stažení)';
+    summary.innerHTML = '<i class="fa-solid fa-file-lines" aria-hidden="true"></i> Pravidla a podklady';
     details.appendChild(summary);
 
     const innerDiv = document.createElement('div');
@@ -241,27 +331,34 @@
     article.insertBefore(toolbar, article.querySelector('.catalog-rules') || firstCatalogHeading);
   }
   toolbar.hidden = false;
-  toolbar.id = 'catalog-start';
 
   const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('cs').trim();
+  const metadata = new Map(Array.from(
+    toolbar.querySelector('#catalog-metadata')?.content.querySelectorAll('[data-topic-url]') || [],
+    entry => [entry.dataset.topicUrl, entry.dataset]
+  ));
   groups.forEach(group => {
-    group.entries = group.rows.map(row => ({
-      row,
-      text: normalize(row.textContent),
-      number: row.cells[0].textContent.trim()
-    }));
+    group.entries = group.rows.map(row => {
+      const link = [...row.querySelectorAll('a[href]')].find(item => item.href.startsWith(prefix));
+      const url = link.href;
+      const topic = metadata.get(url);
+      const text = normalize(`${row.textContent} ${topic?.aliases || ''}`);
+      const hasWorksheet = topic?.worksheet !== undefined;
+      if (hasWorksheet) {
+        const note = document.createElement('span');
+        note.className = 'catalog-materials';
+        note.textContent = 'Rozbor a pracovní list';
+        link.appendChild(note);
+      }
+      return { row, link, url, text, hasWorksheet, number: row.cells[0].textContent.trim() };
+    });
   });
   const total = groups.reduce((sum, group) => sum + group.rows.length, 0);
-  const input = toolbar.querySelector('input');
+  const input = toolbar.querySelector('#catalog-query');
   const select = toolbar.querySelector('select');
+  const worksheet = toolbar.querySelector('#catalog-worksheet');
   const status = toolbar.querySelector('[role="status"]');
   const clear = toolbar.querySelector('button');
-
-  const jump = document.createElement('a');
-  jump.href = '#catalog-start';
-  jump.className = 'catalog-jump';
-  jump.textContent = 'Přejít k seznamu ↓';
-  article.querySelector('.intro-header .meta-line')?.appendChild(jump);
 
   if (groups.length > 1) {
     groups.forEach((group, index) => {
@@ -273,31 +370,30 @@
     toolbar.querySelector('.catalog-category').hidden = false;
   }
 
-  function syncURL(query, cat) {
-    const params = new URLSearchParams(window.location.search);
-    if (query) params.set('q', query);
-    else params.delete('q');
-    if (cat) params.set('cat', cat);
-    else params.delete('cat');
-    const qs = params.toString();
-    const newUrl = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
-    window.history.replaceState(null, '', newUrl);
-  }
-
   function filter(updateHistory = true) {
-    const query = normalize(input.value);
+    const searchText = input.value.trim();
+    const query = normalize(searchText);
     const tokens = query.split(/\s+/).filter(Boolean);
     const byNumber = /^\d+$/.test(query) && groups.some(group =>
       group.entries.some(entry => Number(entry.number) === Number(query))
     );
+    const params = new URLSearchParams();
+    if (searchText) params.set('q', searchText);
+    if (select.value) params.set('cat', select.value);
+    if (worksheet?.checked) params.set('worksheet', '1');
+    const topicSearch = params.size ? `?${params}` : '';
     let count = 0;
     groups.forEach((group, index) => {
       let matches = 0;
-      group.entries.forEach(({ row, text, number }) => {
+      group.entries.forEach(({ row, link, url, text, number, hasWorksheet }) => {
         const visible = (select.value === '' || select.value === String(index)) &&
+          (!worksheet?.checked || hasWorksheet) &&
           (byNumber ? Number(number) === Number(query) : tokens.every(token => text.includes(token)));
         row.hidden = !visible;
-        if (visible) matches++;
+        if (visible) {
+          matches++;
+          link.href = url + topicSearch;
+        }
       });
       group.table.hidden = matches === 0;
       if (group.heading) group.heading.hidden = matches === 0;
@@ -306,19 +402,27 @@
     });
 
     status.textContent = count ? `Zobrazeno ${count} z ${total}.` : 'Nic nenalezeno. Zkus jiný název, autora nebo zruš filtr.';
-    clear.disabled = !input.value && !select.value;
+    clear.disabled = !input.value && !select.value && !worksheet?.checked;
 
     if (updateHistory) {
-      syncURL(input.value.trim(), select.value);
+      const url = new URL(location.href);
+      catalogFilterKeys.forEach(key => {
+        if (params.has(key)) url.searchParams.set(key, params.get(key));
+        else url.searchParams.delete(key);
+      });
+      history.replaceState(history.state, '', url);
     }
+    toolbar.dispatchEvent(new Event('catalog-filtered'));
   }
 
   input.addEventListener('input', () => filter(true));
   select.addEventListener('change', () => filter(true));
+  worksheet?.addEventListener('change', () => filter(true));
 
   function resetFilter() {
     input.value = '';
     select.value = '';
+    if (worksheet) worksheet.checked = false;
     filter(true);
   }
   clear.addEventListener('click', () => {
@@ -335,33 +439,22 @@
     });
   });
 
-  // Read initial query params from URL
-  const initialParams = new URLSearchParams(window.location.search);
-  const initQ = initialParams.get('q');
-  const initCat = initialParams.get('cat');
-  if (initQ) input.value = initQ;
-  if (initCat && select.querySelector(`option[value="${initCat}"]`)) {
-    select.value = initCat;
+  function restoreFilters() {
+    const params = new URLSearchParams(location.search);
+    input.value = params.get('q') || '';
+    select.value = params.get('cat') || '';
+    if (select.selectedIndex === -1) select.value = '';
+    if (worksheet) worksheet.checked = params.get('worksheet') === '1';
+    filter(false);
   }
 
-  // Handle browser back/forward history navigation
-  window.addEventListener('popstate', () => {
-    const p = new URLSearchParams(window.location.search);
-    input.value = p.get('q') || '';
-    select.value = p.get('cat') || '';
-    filter(false);
-  });
+  window.addEventListener('popstate', restoreFilters);
 
   window.addEventListener('pageshow', (event) => {
-    if (event.persisted) {
-      const p = new URLSearchParams(window.location.search);
-      input.value = p.get('q') || '';
-      select.value = p.get('cat') || '';
-      filter(false);
-    }
+    if (event.persisted) restoreFilters();
   });
 
-  filter(false);
+  restoreFilters();
 })();
 
 // 5. Accessible Table Scroll Wrappers
