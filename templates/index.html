@@ -42,7 +42,6 @@
 <main class="study-home">
   <header class="study-home-header">
     <a class="home-school-badge" href="{{ get_url(path="@/about/index.md") }}">
-      <span class="badge-dot" aria-hidden="true"></span>
       <span>SŠTE Brno · Informační technologie</span>
     </a>
     <div class="study-home-controls">
@@ -50,31 +49,16 @@
         <i class="fa-solid fa-sliders" aria-hidden="true"></i>
         <span>Vzhled</span>
       </button>
-      <a class="home-ctrl-link" href="{{ get_url(path="@/about/index.md") }}">O projektu</a>
     </div>
   </header>
 
   <section class="study-hero" aria-labelledby="home-title">
-    <div class="study-eyebrow">
-      <span class="eyebrow-tag">JARO / PODZIM 2027</span>
-      <span class="eyebrow-sep">·</span>
-      <span>MATURITNÍ ZKOUŠKA IT</span>
-    </div>
     <h1 id="home-title">Maturitní příprava 2027</h1>
-    <p class="study-hero-lead">Přehledné učivo, řešené příklady a literární přehledy na jednom místě. Vyber předmět, projdi postup a otestuj znalosti bez poznámek.</p>
     <div class="home-search">
-      <pagefind-searchbox placeholder="Hledat téma, knihu, příkaz nebo pojem…"></pagefind-searchbox>
+      <pagefind-searchbox placeholder="Hledat na webu…">{% include "search-result.html" %}</pagefind-searchbox>
     </div>
     <noscript><p class="no-js-note">Vyhledávání vyžaduje JavaScript. Všechny předměty a studijní témata jsou plně dostupné přes odkazy níže.</p></noscript>
   </section>
-
-  <aside class="study-year-note" aria-label="Informace o termínech a platnosti podkladů">
-    <div class="year-note-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></div>
-    <div class="year-note-content">
-      <strong>Jarní didaktické testy: 3.–6. května 2027</strong>
-      <p>Školní seznamy a okruhy vycházejí z podkladů 2026; jejich platnost pro rok 2027 čeká na oficiální potvrzení školou. <a href="{{ get_url(path="@/posts/jak-maturita-funguje.md") }}">Termíny, pravidla a ověřené zdroje →</a></p>
-    </div>
-  </aside>
 
   <section class="home-subjects-section" aria-labelledby="subjects-title">
     <div class="study-section-heading">
@@ -83,26 +67,29 @@
         <i class="fa-solid fa-list-check" aria-hidden="true"></i> Studijní plán →
       </a>
     </div>
-    <div class="study-subjects">
+    <nav class="study-subjects" aria-labelledby="subjects-title">
       {% for item in [
-        {"key":"aj", "name":"Anglický jazyk", "slug":"anglicky-jazyk", "icon":"fa-earth-americas", "desc":"Slovní zásoba, témata reálií a ČR, modelové ústní projevy a doplňující otázky."},
-        {"key":"cjl", "name":"Český jazyk a literatura", "slug":"cesky-jazyk-literatura", "icon":"fa-book-open", "desc":"Kánon 97 děl, literárněhistorický kontext, kompozice, postavy a rozbory uměleckého textu."},
-        {"key":"asw", "name":"Aplikační software", "slug":"aplikacni-software", "icon":"fa-cubes", "desc":"Rastrová a vektorová grafika, 3D modelování, relační databáze, SQL dotazy a webové technologie."},
-        {"key":"psp", "name":"Sítě a programování", "slug":"site-a-programovani", "icon":"fa-network-wired", "desc":"IP adresace, směrování a přepínání, C#, objektově orientované programování a aplikace ve WPF."}
+        {"key":"aj", "name":"Anglický jazyk", "slug":"anglicky-jazyk"},
+        {"key":"cjl", "name":"Český jazyk a literatura", "slug":"cesky-jazyk-literatura"},
+        {"key":"asw", "name":"Aplikační software", "slug":"aplikacni-software"},
+        {"key":"psp", "name":"Sítě a programování", "slug":"site-a-programovani"}
       ] %}
       {% set topics = get_section(path=item.key ~ "/_index.md") %}
       <a class="study-subject" href="{{ get_url(path="@/posts/" ~ item.slug ~ ".md") }}">
-        <div class="study-subject-top">
-          <span class="study-subject-count">{{ topics.pages | length }} {% if item.key == "cjl" %}literárních děl{% else %}maturitních témat{% endif %}</span>
-          <span class="study-subject-icon"><i class="fa-solid {{ item.icon }}" aria-hidden="true"></i></span>
-        </div>
-        <h3>{{ item.name }}</h3>
-        <p>{{ item.desc }}</p>
-        <span class="study-subject-action">Otevřít katalog témat <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        <strong>{{ item.name }}</strong>
+        <span class="study-subject-count">{{ topics.pages | length }} {% if item.key == "cjl" %}děl{% else %}témat{% endif %}</span>
       </a>
       {% endfor %}
-    </div>
+    </nav>
   </section>
+
+  <aside class="study-year-note" aria-label="Informace o termínech a platnosti podkladů">
+    <div class="year-note-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></div>
+    <div class="year-note-content">
+      <strong>Jarní didaktické testy: 3.–6. května 2027</strong>
+      <p>Platnost školních podkladů z roku 2026 pro maturitu 2027 čeká na potvrzení školy. <a href="{{ get_url(path="@/posts/jak-maturita-funguje.md") }}">Termíny, pravidla a zdroje</a></p>
+    </div>
+  </aside>
 
   <section class="home-resources-section" aria-label="Další příprava a metodika">
     <div class="study-home-resources">
