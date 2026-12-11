@@ -1770,7 +1770,7 @@
         }
     }
 
-    .analysis-downloads {
+    .study-actions {
         display: flex;
         flex-wrap: wrap;
         gap: 0.55rem;
@@ -1797,6 +1797,18 @@
             &:focus-visible {
                 outline: 2px solid var(--accent-color);
                 outline-offset: 3px;
+            }
+        }
+
+        .study-practice-link {
+            background: var(--btn-bg);
+            border-color: var(--btn-bg);
+            color: var(--bg-color);
+
+            &:hover {
+                background: var(--btn-hover);
+                border-color: var(--btn-hover);
+                color: var(--bg-color);
             }
         }
     }
