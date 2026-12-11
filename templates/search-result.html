@@ -1,0 +1,9 @@
+{% raw %}
+<script type="text/pagefind-template">
+  <a class="pf-searchbox-result" id="{{ aria.result_id }}" href="{{ meta.url | default(url) | safeUrl }}" role="option" aria-selected="false" aria-labelledby="{{ aria.title_id }}{{#if meta.subject}} {{ aria.title_id }}-subject{{/if}}"{{#if excerpt}} aria-describedby="{{ aria.excerpt_id }}"{{/if}}>
+    <p class="pf-searchbox-result-title" id="{{ aria.title_id }}">{{ meta.title }}</p>
+    {{#if meta.subject}}<span class="search-result-subject" id="{{ aria.title_id }}-subject">{{ meta.subject }}</span>{{/if}}
+    {{#if excerpt}}<p class="pf-searchbox-result-excerpt" id="{{ aria.excerpt_id }}">{{+ excerpt +}}</p>{{/if}}
+  </a>
+</script>
+{% endraw %}
