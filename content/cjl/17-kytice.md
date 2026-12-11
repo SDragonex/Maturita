@@ -12,6 +12,7 @@ status = "study"
 school_category = 2
 analysis_pdf = true
 analysis_title = "Karel Jaromír Erben · Kytice"
+search_aliases = "Kytici Kyticí"
 +++
 
 [← Školní seznam literatury](@/posts/cesky-jazyk-literatura.md)
