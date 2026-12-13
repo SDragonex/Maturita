@@ -19,17 +19,17 @@ pinned = true
 
 ### Jazyky
 
-| Předmět | Počet témat | PDF |
+| Předmět | Počet položek na webu | Archiv školy (PDF) |
 |---------|------------|-----|
 | [Anglický jazyk](@/posts/anglicky-jazyk.md) | 20 témat | [MZ-AJ.pdf](../../MZ-AJ.pdf) |
-| [Český jazyk a literatura](@/posts/cesky-jazyk-literatura.md) | 97 knih (výběr 20) | [MZ-KNIHY.pdf](../../MZ-KNIHY.pdf) |
+| [Český jazyk a literatura](@/posts/cesky-jazyk-literatura.md) | 97 děl | [MZ-KNIHY.pdf](../../MZ-KNIHY.pdf) |
 
 ### Informační technologie
 
-| Předmět | Počet témat | PDF |
+| Předmět | Počet položek na webu | Archiv školy (PDF) |
 |---------|------------|-----|
 | [Aplikační software](@/posts/aplikacni-software.md) | 26 témat | [MZ-IT.pdf](../../MZ-IT.pdf) |
-| [Počítačové sítě a programování](@/posts/site-a-programovani.md) | 26 témat | [MZ-IT.pdf](../../MZ-IT.pdf) |
+| [Počítačové sítě a programování](@/posts/site-a-programovani.md) | 13 témat sítí a 13 okruhů C# | [MZ-IT.pdf](../../MZ-IT.pdf) |
 | [Maturitní práce s obhajobou](@/posts/maturitni-prace.md) | 7 oblastí | [MZ-IT.pdf](../../MZ-IT.pdf) |
 
 ### Jak maturita funguje
@@ -42,14 +42,14 @@ pinned = true
 
 ## Přímé odkazy na PDF
 
-- [MZ-AJ.pdf](../../MZ-AJ.pdf) — Anglický jazyk
-- [MZ-IT.pdf](../../MZ-IT.pdf) — IT (Aplikační software + Sítě a programování + Maturitní práce)
-- [MZ-KNIHY.pdf](../../MZ-KNIHY.pdf) — Školní seznam literárních děl (ČJL)
+- [Archiv témat AJ pro jaro a podzim 2026](../../MZ-AJ.pdf)
+- [Archiv témat IT pro jaro a podzim 2026](../../MZ-IT.pdf)
+- [Archiv školního seznamu četby 2025/2026](../../MZ-KNIHY.pdf)
 
 ---
 
 > [!NOTE]
-> Tento web je studijní pomůcka. Číslování vychází z PDF školy pro rok 2026. Platnost seznamů pro rok 2027 zatím není potvrzena. Výklady jsou vlastní studijní shrnutí.
+> Číslování programátorských okruhů vychází z podkladů od vyučující. Ostatní katalogy používají archiv školy. Rozpis zkoušek, odkazy a stav kontroly najdeš v [průvodci maturitou 2027](@/posts/jak-maturita-funguje.md).
 > Stránku spravuje Dany Chaker na GitHub Pages.
 
 ## Jak začít
