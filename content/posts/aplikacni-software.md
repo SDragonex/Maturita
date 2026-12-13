@@ -9,7 +9,7 @@ author = "Dany Chaker"
 pdf = "MZ-IT.pdf"
 +++
 
-> **Příprava na rok 2027.** Přiložené školní PDF je podklad pro rok 2026. Platnost témat a kritérií pro jaro/podzim 2027 dosud není potvrzena. [Stav zdrojů a pravidel](@/posts/jak-maturita-funguje.md).
+> **Příprava na rok 2027.** Katalog vychází z archivu pro rok 2026. Shoda s aktuálními školními tématy čeká na ověření. [Rozpis a školní podklady pro rok 2027](@/posts/jak-maturita-funguje.md)
 
 
 ## Software a webové aplikace; počítačová grafika
@@ -18,7 +18,7 @@ pdf = "MZ-IT.pdf"
 > Obor: **18-20-M/01 Informační technologie**
 > Cílová příprava: **jaro a podzim 2027**
 
-[Školní témata 2026 – PDF](../../MZ-IT.pdf)
+[Archiv témat IT pro jaro a podzim 2026 (PDF)](../../MZ-IT.pdf)
 
 ---
 
