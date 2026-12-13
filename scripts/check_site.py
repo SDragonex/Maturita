@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -17,6 +18,8 @@ class Page(HTMLParser):
         self.has_search = False
         self.search_config = None
         self.neighbors: dict[str, list[str]] = {'prev': [], 'next': []}
+        self.topic_order: int | None = None
+        self.redirect_target: str | None = None
         self.feed(text)
 
     def handle_starttag(self, tag: str, attributes: list[tuple[str, str | None]]):
@@ -29,6 +32,13 @@ class Page(HTMLParser):
             self.has_search = True
         if tag == 'pagefind-config':
             self.search_config = attrs
+        if tag == 'nav' and attrs.get('data-topic-order'):
+            self.topic_order = int(attrs['data-topic-order'])
+        if tag == 'meta' and (attrs.get('http-equiv') or '').lower() == 'refresh':
+            refresh = re.fullmatch(r'0\s*;\s*url\s*=\s*(.+)', attrs.get('content') or '', re.I)
+            if refresh:
+                self.redirect_target = refresh.group(1).strip()
+                self.links.append(self.redirect_target)
         if tag == 'a' and attrs.get('rel') in self.neighbors and attrs.get('href'):
             self.neighbors[attrs['rel']].append(attrs['href'])
         for key in ('href', 'src'):
@@ -50,9 +60,8 @@ def check(site: Path, base_url: str, *, require_search: bool = True) -> list[str
             errors.append(f'Removed subscription resource is still generated: {resource}')
     for path, page in pages.items():
         relative = path.relative_to(site).as_posix()
-        # Zola emits an intentional redirect document at posts/page/1/.
-        redirect = relative == 'posts/page/1/index.html'
-        if page.language != 'cs' and not redirect:
+        # Zola emits bare redirect documents for pagination and old URLs.
+        if page.language != 'cs' and not page.redirect_target:
             errors.append(f'{relative}: document language is not cs')
         current_url = urljoin(base_url, relative.removesuffix('index.html') if relative.endswith('/index.html') or relative == 'index.html' else relative)
         if page.has_search:
@@ -87,7 +96,10 @@ def check(site: Path, base_url: str, *, require_search: bool = True) -> list[str
                 if document and fragment not in document.ids:
                     errors.append(f'{relative}: missing anchor: {link}')
     for subject in ('aj', 'cjl', 'asw', 'psp'):
-        topics = sorted(p for p in pages if p.relative_to(site).parts[0] == subject and p.parent.name[:2].isdigit())
+        topics = sorted(
+            (p for p, page in pages.items() if p.relative_to(site).parts[0] == subject and page.topic_order is not None),
+            key=lambda p: pages[p].topic_order,
+        )
         for index, path in enumerate(topics):
             current_url = urljoin(base_url, path.relative_to(site).as_posix().removesuffix('index.html'))
             for relation, offset in [('prev', -1), ('next', 1)]:
