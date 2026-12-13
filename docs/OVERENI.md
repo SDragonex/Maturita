@@ -1,5 +1,50 @@
 # Protokol ověření
 
+## Řešené příklady C# k 13. 12. 2026
+
+[Přehled příkladů a archivů](../content/posts/resene-priklady-csharp.md) zahrnuje 45 nových řešení k zadáním od vyučující. U úlohy 9.3 je samostatný projekt CRUD. Sedm herních úloh zůstává k ověření v Unity.
+
+- Konzolový projekt sestavený ze ZIPu v .NET 10 prošel u všech 33 úloh. Kontrola zahrnovala chybné vstupy, dělení nulou, prázdné kolekce a načtení známek po novém spuštění.
+- Projekt WPF ze ZIPu prošel ve skutečném okně u všech sedmi úloh. Ověřené jsou obsluhy tlačítek, validace formulářů, změny vazeb i aktualizace zobrazených součtů.
+- V SQLite prošly oba skripty včetně sedmi sad výsledků a kontroly cizího klíče.
+- Postup Gitu prošel v izolovaném cvičném repozitáři s místním vzdáleným repozitářem. Ověřily se počáteční commity, odeslání obou větví, sloučení a skutečný konflikt s následným merge commitem.
+- Sestavil se místní náhled i produkční výstup. V Chromiu prošlo všech 42 rozbalovacích řešení, tři odkazy na postupy Gitu, vyhledání přehledu a stažení všech tří archivů. Rozbalení kódu fungovalo klávesnicí i bez JavaScriptu při šířce 390 px.
+
+## Řešení úlohy 9.3 WPF a SQLite k 12. 12. 2026
+
+[Projekt evidence studentů](../content/posts/wpf-sqlite-crud.md) byl sestaven ze ZIPu v .NET 10. V běžícím okně prošlo přidání, načtení, úprava i smazání. Ověřen je neplatný věk, prázdné jméno, shodná jména s odlišným ID, příjmení s apostrofem, odmítnutí i potvrzení smazání a data po novém spuštění. Úprava dříve vybraného, mezitím smazaného řádku zachovala nově vložený záznam.
+
+Prošlo produkční sestavení, místní náhled, kontrola odkazů a 25 testů Pythonu. V Chromiu byly při šířkách 390 a 1440 px ověřeny cesta ze zadání a zpět, rozbalení kódu a stažení stejného ZIPu, ze kterého se sestavila ověřená aplikace. Řešení se zobrazilo i ve výsledcích vyhledávání.
+
+Ověření herních úloh v režimu Play je odložené. Místní prostředí nemá Unity Editor a cloudový běh by vyžadoval projekt v Unity Build Automation s připojením ke zdrojům. [Unity – připojení zdrojového repozitáře](https://docs.unity.com/en-us/build-automation/get-started-with-build-automation/connect-your-version-control-system)
+
+## Programování a dokumentace maturitní práce k 12. 12. 2026
+
+Obě strany přehledu MO27 od vyučující byly zkontrolovány. Názvy a pořadí všech 13 okruhů i číslování a názvy 53 dodaných úloh odpovídají podkladům. Přehled určuje pořadí programování. Úplný rozpis a číslování IT4 čekají na kontrolu školního PDF. Dokumentace maturitní práce používá strukturu a styly ze vzoru pro IT s titulní stranou „Brno 2025“.
+
+- Prošlo 25 testů Pythonu a úspěšně se sestavila produkční verze i lokální náhled. Kontrola odkazů ověřila kotvy a přesměrování. Obě sestavení vytvořila 24 PDF rozborů a 24 PDF pracovních listů.
+- V Chromiu prošlo 9 stávajících scénářů. Na šířkách 390 a 1440 px byla navíc ověřena nová část katalogu, všech 13 okruhů s 53 zadáními, pořadí stránek, návrat s filtrem a dřívější adresy. Globální hledání otevřelo nové téma SQL.
+- V .NET 8 byly přeloženy a spuštěny konzolové ukázky k základům, cyklům, polím, třídám, dědičnosti, výjimkám a kolekcím. Ve WPF se ověřilo přihlášení s testovacími údaji a změny hodnoty počítadla v navázaném `TextBlock`. U SQL prošla tvorba tabulky, vložení dat a parametrizované čtení z C#.
+
+Po této kontrole zůstaly k ověření herní scénáře v Unity a úplné řešení úlohy CRUD ve WPF.
+
+## Školní podklady pro maturitu 2027
+
+Kontrola proběhla **12. 12. 2026**. Indexovaná verze oficiální stránky školy uváděla písemné práce z ČJL a AJ v dubnu 2027. Přesné dny písemek, ústních zkoušek a obhajob IT4A a IT4B zůstávaly otevřené. Škola avizovala zveřejnění kritérií nejpozději v březnu. CERMAT a metodiku MŠMT šlo otevřít přímo. [Rozpis SŠTE Brno](https://www.sstebrno.cz/pro-studenty/maturity/) · [Kalendář CERMAT](https://maturita.cermat.gov.cz/menu/maturitni-zkouska/maturitni-kalendar.html) · [Metodika MŠMT](https://msmt.gov.cz/media/wp-content/uploads/2026/09/metodika-vyhl.-177_podzim2026.pdf)
+
+Přímá stránka školy a všechny čtyři nové školní PDF odkazy vrátily HTTP 403. Přístup k dokumentům je potřeba pro ověření roku, oboru a případné třídy, forem zkoušek, názvů a počtů témat i podoby seznamu četby. [Originály a rozpis toho, co zbývá ověřit](../content/posts/jak-maturita-funguje.md#skolni-podklady-a-archiv)
+
+V archivu je seznam četby označen **2025/2026** a podklady AJ a IT uvádějí **jaro a podzim 2026**. Archiv IT má v záhlaví obor **18-20-M/01 Informační technologie**. U níže uvedených pracovních listů se vydání i překlad liší od údajů na první straně archivního seznamu. [Archiv četby](../static/MZ-KNIHY.pdf) · [Archiv AJ](../static/MZ-AJ.pdf) · [Archiv IT](../static/MZ-IT.pdf)
+
+| Dílo | Školní archiv 2025/2026 | Vydání použité v pracovním listu na webu |
+|---|---|---|
+| Lakomec | Artur, 2008, V. Mikeš | Městská knihovna v Praze, 2012, Jaroslav Vrchlický. [Pracovní list](../content/cjl/06-lakomec.md#cvicny-pracovni-list) |
+| Romeo a Julie | Atlantis, 2006, M. Hilský | Městská knihovna v Praze, druhé elektronické vydání 2020, Josef Václav Sládek. [Pracovní list](../content/cjl/08-romeo-a-julie.md#cvicny-pracovni-list) |
+
+Při místní kontrole prošlo produkční sestavení, sestavení v kořeni a náhled v podcestě. Sestavení ověřila 169 studijních stránek a místní odkazy. Prošlo 23 jednotkových testů a 9 scénářů v Chromiu včetně hledání, návratu z knihy, tisku katalogu a mobilní navigace.
+
+## Starší ověření ze září 2026
+
 Kontroly proběhly **9.–10. 9. 2026** na Windows v místním pracovním stromu. Web se připravuje pro jaro a podzim 2027. Technická kontrola a věcná revize jsou evidované odděleně.
 
 ## Technická kontrola
