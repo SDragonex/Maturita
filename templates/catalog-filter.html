@@ -9,7 +9,6 @@
       <select id="catalog-category"><option value="">Všechny kategorie</option></select>
     </div>
     {% if page.extra.catalog == 'cjl' %}
-    <label class="catalog-worksheet"><input type="checkbox" id="catalog-worksheet"> S pracovním listem</label>
     <template id="catalog-metadata">
       {% set subject_section = get_section(path="cjl/_index.md") %}
       {% for topic in subject_section.pages %}
