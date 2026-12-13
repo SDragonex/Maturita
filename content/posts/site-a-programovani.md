@@ -9,14 +9,9 @@ author = "Dany Chaker"
 pdf = "MZ-IT.pdf"
 +++
 
-> **Příprava na rok 2027.** Přiložené školní PDF je podklad pro rok 2026. Platnost témat a kritérií pro jaro/podzim 2027 dosud není potvrzena. [Stav zdrojů a pravidel](@/posts/jak-maturita-funguje.md).
+> **Programování v C# má 13 okruhů a 53 cvičení od vyučující.** Část o počítačových sítích vychází z archivu pro rok 2026. [Okruhy programování](#programovani-v-c) · [Řešené příklady a projekty ke stažení](@/posts/resene-priklady-csharp.md)
 
-
-> **Ústní zkouška profilové části maturitní zkoušky**
-> Obor: **18-20-M/01 Informační technologie**
-> Cílová příprava: **jaro a podzim 2027**
-
-[Školní témata 2026 – PDF](../../MZ-IT.pdf)
+Programátorské okruhy jsou seřazené podle dodaného přehledu MO27. Celkové číslování zkoušky a platnost pro jednotlivé třídy ještě ověříme z úplného školního seznamu IT4. [Stav školních podkladů pro rok 2027](@/posts/jak-maturita-funguje.md) · [Archiv témat IT pro rok 2026 (PDF)](../../MZ-IT.pdf) · [Vektorová grafika v C# (archiv)](@/archiv/vektorova-grafika-csharp.md)
 
 ---
 
@@ -42,21 +37,20 @@ pdf = "MZ-IT.pdf"
 
 | č. | Téma |
 |----|------|
-| 14 | [Struktura programu v C#, proměnné, základní typy dat, vstup a výstup, konzolová aplikace](@/psp/14-csharp-zaklady.md) |
-| 15 | [Podmíněný příkaz if-else, switch](@/psp/15-podminky.md) |
-| 16 | [Cykly for, foreach, while, do-while](@/psp/16-cykly.md) |
-| 17 | [Objektově orientovaný přístup, třídy, metody, atributy, konstruktor](@/psp/17-tridy-objekty.md) |
-| 18 | [Dědičnost, polymorfismus, zapouzdření, statické metody a třídy](@/psp/18-dedicnost-polymorfismus.md) |
-| 19 | [Tvorba uživatelského rozhraní, WPF, XAML – Button, Grid, Label, Textblock, TextBox, StackPanel](@/psp/19-wpf-xaml.md) |
-| 20 | [Pole jednorozměrné a vícerozměrné, řetězce](@/psp/20-pole-retezce.md) |
-| 21 | [Dynamické datové struktury – List, ObservableCollection, Dictionary](@/psp/21-kolekce.md) |
-| 22 | [Datová vazba, rozhraní INotifyPropertyChange](@/psp/22-datova-vazba.md) |
-| 23 | [Soubory, výjimky](@/psp/23-soubory-vyjimky.md) |
-| 24 | [Listbox, Combobox, Radiobutton, Checkbox](@/psp/24-vyberove-prvky.md) |
-| 25 | [MessageBox, vlastní dialogové okno, Menu](@/psp/25-dialog-menu.md) |
-| 26 | [Vektorová grafika v C#](@/psp/26-vektorova-grafika-csharp.md) |
+| 1  | [Základy programování v C#](@/psp/14-csharp-zaklady.md) |
+| 2  | [Podmínky a cykly v C#](@/psp/15-podminky.md) |
+| 3  | [Pole a řetězce v C#](@/psp/16-pole-retezce.md) |
+| 4  | [Objektově orientované programování](@/psp/17-tridy-objekty.md) |
+| 5  | [Dědičnost a polymorfismus](@/psp/18-dedicnost-polymorfismus.md) |
+| 6  | [Výjimky a práce se soubory](@/psp/19-soubory-vyjimky.md) |
+| 7  | [WPF – tvorba uživatelského rozhraní](@/psp/20-wpf-xaml.md) |
+| 8  | [WPF – události a datová vazba](@/psp/21-datova-vazba.md) |
+| 9  | [Databáze a SQL v aplikacích](@/psp/22-sql-v-aplikacich.md) |
+| 10 | [Verzování a týmová spolupráce](@/psp/23-git-a-tymove-verzovani.md) |
+| 11 | [Tvorba her – herní objekty a prostředí](@/psp/24-tvorba-her-objekty.md) |
+| 12 | [Tvorba her – herní logika](@/psp/25-tvorba-her-logika.md) |
+| 13 | [Kolekce a práce s daty v C#](@/psp/26-kolekce.md) |
 
 ---
 
-> **Autor poznámek:** Dany Chaker
-> Střední škola technická a ekonomická, Brno, Olomoucká
+Podklad k programování a cvičná zadání poskytla vyučující. Znění okruhů, pořadí a rozsah zadání zkontrolovány 12. 12. 2026.
