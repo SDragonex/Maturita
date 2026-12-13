@@ -44,8 +44,3 @@ pdf = "MZ-AJ.pdf"
 | 18 | [Nature and environment](@/aj/18-nature-and-environment.md) |
 | 19 | [New technologies in my life](@/aj/19-new-technologies-in-my-life.md) |
 | 20 | [Festivals and traditions](@/aj/20-festivals-and-traditions.md) |
-
----
-
-> **Autor poznámek:** Dany Chaker
-> Střední škola technická a ekonomická, Brno, Olomoucká
