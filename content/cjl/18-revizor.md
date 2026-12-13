@@ -170,5 +170,5 @@ Jde o administrativní styl a interní organizační oznámení. Dominuje inform
 ## Zdroje a metodika
 
 - [Úplný Mathesiův překlad v Městské knihovně v Praze](https://web2.mlp.cz/koweb/00/04/70/20/60/revizor.pdf).
-- [Univerzita Karlova, edice a podklad k závěrečné scéně](https://dl1.cuni.cz/pluginfile.php/1825162/block_html/content/Revizor%20-%20n%C3%A1vod%20pro%20z%C3%A1v%C4%9Bre%C4%8Dnou%20sc%C3%A9nu.pdf).
+- [Závěrečný výstup v překladu Bohumila Mathesia](https://web2.mlp.cz/koweb/00/04/70/20/60/revizor.pdf#page=145) · [Gogolovy pokyny pro herce](https://web2.mlp.cz/koweb/00/04/70/20/60/revizor.pdf#page=147).
 - [Školní PDF 2025/2026](../../MZ-KNIHY.pdf) · [Metodika rozboru a výběru](@/posts/rozbor-literatury.md) · [Struktura ústní zkoušky](../../obecna-struktura-ustni-zkousky.pdf). Školní kategorie vychází z archivního seznamu. Platnost pro rok 2027 a požadovaný rozsah četby potvrzuje škola.
