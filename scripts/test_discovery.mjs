@@ -9,6 +9,40 @@ let browser;
 before(async () => { browser = await chromium.launch(); });
 after(async () => { await browser?.close(); });
 
+test('vzhled a velikost písma lze měnit i při blokovaném úložišti', async () => {
+  const page = await browser.newPage({ colorScheme: 'dark' });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  try {
+    await page.addInitScript(() => {
+      Object.defineProperty(window, 'localStorage', {
+        get() { throw new DOMException('Storage blocked', 'SecurityError'); },
+      });
+    });
+    await page.goto(new URL('psp/07-ip-adresovani/', base).href);
+    const readingToggle = page.getByRole('button', { name: 'Vzhled a čtení' });
+    const dialog = page.locator('#reading-dialog');
+    await readingToggle.click();
+    assert.ok(await dialog.isVisible());
+    await dialog.locator('#theme-choice-light').click();
+    await dialog.locator('[data-size="22"]').click();
+    await page.keyboard.press('Escape');
+    assert.equal(await dialog.isVisible(), false);
+    await readingToggle.click();
+    assert.equal(await dialog.locator('#theme-choice-light').getAttribute('aria-pressed'), 'true');
+    assert.equal(await dialog.locator('[data-size="22"]').getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('html').evaluate(html => html.style.colorScheme), 'light');
+
+    await dialog.locator('#theme-choice-system').click();
+    assert.equal(await page.locator('html').evaluate(html => html.style.colorScheme), 'dark');
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.waitForFunction(() => document.documentElement.style.colorScheme === 'light');
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+});
+
 test('vyhledávání najde díla i pojmy a odmítne nesouvisející shody', async () => {
   const page = await browser.newPage();
   try {
