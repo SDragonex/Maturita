@@ -8,14 +8,14 @@ author = "Dany Chaker"
 pdf = "MZ-IT.pdf"
 +++
 
-> **Příprava na rok 2027.** Přiložené školní PDF je podklad pro rok 2026. Platnost témat a kritérií pro jaro/podzim 2027 dosud není potvrzena. [Stav zdrojů a pravidel](@/posts/jak-maturita-funguje.md).
+> **Příprava na rok 2027.** Přehled oblastí vychází z archivu pro rok 2026. Přesné termíny obhajob IT4A a IT4B škola zatím nezveřejnila. [Rozpis a školní podklady pro rok 2027](@/posts/jak-maturita-funguje.md)
 
 
 > **Zkouška profilové části maturitní zkoušky**
 > Obor: **18-20-M/01 Informační technologie**
 > Cílová příprava: **jaro a podzim 2027**
 
-[Školní témata 2026 – PDF](../../MZ-IT.pdf)
+[Archiv témat IT pro jaro a podzim 2026 (PDF)](../../MZ-IT.pdf)
 
 ---
 
@@ -41,7 +41,7 @@ pdf = "MZ-IT.pdf"
 
 ## Od zadání k odevzdání
 
-Konkrétní schválené zadání, termín odevzdání a školní šablona práce v projektu nejsou. Následující postup je metodika přípravy; nepředstavuje schválení tématu ani potvrzení splnění práce. Pro rok 2027 ověř formu a rozsah přímo u školy.
+Konkrétní zadání, termín odevzdání a požadovaný rozsah si ověř u vedoucího práce. K přípravě dokumentace použij [osnovu podle vzorové šablony](#doporucena-dokumentace).
 
 1. **Zadání:** pojmenuj problém, uživatele, cíle a omezení. Sepiš, co bude předáno a jak se prokáže funkčnost.
 2. **Analýza:** porovnej možné přístupy, vysvětli volbu nástrojů a navrhni data, rozhraní nebo topologii.
@@ -64,16 +64,16 @@ Konkrétní schválené zadání, termín odevzdání a školní šablona práce
 
 ## Doporučená dokumentace
 
-- Úvod: problém, cíl a přínos pro uživatele.
-- Požadavky: funkce, omezení a ověřitelná kritéria.
-- Návrh: architektura, datový model, prototyp nebo topologie.
-- Realizace: významná rozhodnutí a vysvětlení vlastní práce.
-- Ověření: postup, očekávaný a skutečný výsledek, datum a prostředí.
-- Uživatelský a instalační návod: konkrétní kroky od získání projektu po první výsledek.
-- Závěr: co bylo splněno, doložená omezení a možnosti dalšího rozvoje.
-- Zdroje a přílohy: převzaté materiály, verze nástrojů a potřebné soubory.
+Vzorová šablona pro obor IT má na titulní stránce vzorový rok 2025. Pro přípravu si z ní vezmi pořadí částí, styly Wordu a postup pro sestavení obsahu.
 
-Tato osnova nepředepisuje školní počet stran, formát citací ani dobu obhajoby. Ty určuje konkrétní zadání a pokyny školy. Při práci s AI transparentně eviduj způsob použití podle školních pravidel a ověřuj výstupy; nepřisuzuj si cizí práci.
+1. **Úvodní strany.** Titulní stránka, čestné prohlášení, stránka pro poděkování, schválené zadání, anotace a obsah. Vzor má také seznam zkratek a značek. Anotace shrnuje práci ve třech až čtyřech větách v jazyce práce.
+2. **Úvod a teoretická část.** V úvodu vymez problém, cíl a rozsah. V teorii vysvětli pojmy a principy potřebné k pochopení svého řešení.
+3. **Praktická část.** Popiš vlastní návrh, realizaci a podstatná rozhodnutí. Připoj způsob spuštění a výsledky ověření. U každého testu zaznamenej vstup, očekávání a skutečný výsledek.
+4. **Závěr a podklady.** Zhodnoť splnění cíle a využití výsledku. Uveď použitou literaturu, seznamy obrázků a tabulek podle obsahu práce a očíslované přílohy.
+
+Vzor používá Times New Roman, řádkování 1,5 a zarovnání odstavců do bloku. Horní a dolní okraj je 2,5 cm, levý 3 cm plus 0,5 cm na vazbu a pravý 1,5 cm. Tři úrovně nadpisů mají ve vzoru velikost 16, 14 a 13 bodů. Hlavní kapitola začíná na nové stránce. Pořadí stran se počítá od strany za titulní, viditelné číslo je až od Úvodu.
+
+Ve Wordu použij styly nadpisů pro automatický obsah a funkci **Vložit titulek** pro obrázky a tabulky. Na objekty odkazuj z textu, u převzatých materiálů uveď zdroj. Před odevzdáním aktualizuj obsah a seznamy. Způsob citování a případné požadavky na uvedení AI ověř v pokynech školy pro své zadání.
 
 ## Protokol ověření
 
