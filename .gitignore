@@ -9,3 +9,5 @@ scripts/generate-stubs.ps1
 __pycache__/
 *.py[cod]
 /node_modules/
+/examples/**/bin/
+/examples/**/obj/
