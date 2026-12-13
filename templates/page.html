@@ -23,6 +23,7 @@
 {% block content %}
 {% set subject_names = {"aj": "Anglický jazyk", "cjl": "Český jazyk a literatura", "asw": "Aplikační software", "psp": "Sítě a programování"} %}
 {% set subject_catalogs = {"aj": "anglicky-jazyk", "cjl": "cesky-jazyk-literatura", "asw": "aplikacni-software", "psp": "site-a-programovani"} %}
+{% set breadcrumb_subject = page.extra.subject | default(value=page.extra.related_subject | default(value="")) %}
 {% set analysis_page = page.extra.subject == "cjl" and page.extra.analysis_pdf %}
 {% set practice_sections = {"cjl": ["cvicny-pracovni-list", "otazky-k-ustni-odpovedi", "prace-s-vlastni-ukazkou"], "aj": ["obrazek-a-dialog-mini-ukol"], "asw": ["otazky-k-procviceni", "samostatny-ukol"], "psp": ["otazky-k-procviceni", "samostatny-ukol"]} %}
 {% set practice_target = "" %}
@@ -35,12 +36,12 @@
     {% endfor %}
 {% endif %}
 <article class="content-article{% if page.extra.catalog %} catalog-page{% endif %}">
-  <main class="article-content" {% if page.extra.unindexed %}data-pagefind-ignore{% else %}data-pagefind-body{% endif %}{% if page.extra.subject %} data-subject-catalog="{{ get_url(path="@/posts/" ~ subject_catalogs[page.extra.subject] ~ ".md") }}"{% endif %}>
+  <main class="article-content" {% if page.extra.unindexed or page.extra.archive %}data-pagefind-ignore{% else %}data-pagefind-body{% endif %}{% if page.extra.subject %} data-subject-catalog="{{ get_url(path="@/posts/" ~ subject_catalogs[page.extra.subject] ~ ".md") }}"{% endif %}>
     {% if not analysis_page %}
     <nav class="study-breadcrumb" aria-label="Drobečková navigace" data-pagefind-ignore>
       <a href="{{ get_url(path="@/posts/rozcestnik.md") }}">Rozcestník přípravy</a>
-      {% if page.extra.subject %}
-      <span aria-hidden="true">/</span><a href="{{ get_url(path="@/posts/" ~ subject_catalogs[page.extra.subject] ~ ".md") }}" data-pagefind-meta="subject">{{ subject_names[page.extra.subject] }}</a>
+      {% if breadcrumb_subject %}
+      <span aria-hidden="true">/</span><a href="{{ get_url(path="@/posts/" ~ subject_catalogs[breadcrumb_subject] ~ ".md") }}" data-pagefind-meta="subject">{{ subject_names[breadcrumb_subject] }}</a>
       {% elif page.extra.catalog %}
       <span aria-hidden="true">/</span><span data-pagefind-meta="subject">{{ page.title }}</span>
       {% elif page.extra.unindexed %}
@@ -105,7 +106,7 @@
     {% if page.extra.catalog %}{% include "catalog-filter.html" %}{% endif %}
     {{ page.content | safe }}
     {% if page.extra.subject %}
-    <nav class="topic-pagination" aria-label="Další studijní témata" data-pagefind-ignore>
+    <nav class="topic-pagination" aria-label="Další studijní témata" data-topic-order="{{ page.extra.cislo }}" data-pagefind-ignore>
       {% if page.lower %}<a rel="prev" href="{{ page.lower.permalink }}">← {{ page.lower.title }}</a>{% endif %}
       {% if page.higher %}<a rel="next" href="{{ page.higher.permalink }}">{{ page.higher.title }} →</a>{% endif %}
     </nav>
