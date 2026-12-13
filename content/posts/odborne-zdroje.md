@@ -6,7 +6,7 @@ date = 2026-09-09
 
 ## Jak používat zdroje
 
-Výklady na tomto webu jsou vlastní studijní shrnutí. Názvy a číslování témat vycházejí z [archivního školního PDF 2026](../../MZ-IT.pdf), které bylo porovnáno vizuálně se seznamy na webu. Potvrzení seznamů pro rok 2027 sleduj v [průvodci](@/posts/jak-maturita-funguje.md).
+Výklady na tomto webu jsou vlastní studijní shrnutí. Aplikační software a počítačové sítě vycházejí z archivního školního seznamu pro rok 2026. Programování je seřazeno podle přehledu MO27 od vyučující. Stav ověření školních seznamů pro rok 2027 je v průvodci. [Archiv témat IT (PDF)](../../MZ-IT.pdf) · [Okruhy programování](@/posts/site-a-programovani.md#programovani-v-c) · [Průvodce maturitou 2027](@/posts/jak-maturita-funguje.md)
 
 U praktického příkladu si vždy zapiš verzi programu, vstup, postup a výsledek. Konkrétní příkazy, rozhraní a podporované funkce ověř v dokumentaci verze, kterou používáš. Následující odkazy jsou rozcestníky k dalšímu studiu; nejsou potvrzením každého jednotlivého tvrzení ve všech tématech.
 
