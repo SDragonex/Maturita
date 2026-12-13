@@ -1,0 +1,65 @@
+<Window x:Class="WpfSqliteCrud.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Evidence studentů" Width="760" Height="520"
+        MinWidth="600" MinHeight="480" WindowStartupLocation="CenterScreen"
+        Loaded="NacistZnovu">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Margin="0,0,0,12">
+            <Button DockPanel.Dock="Right" Content="_Načíst znovu" Padding="10,4"
+                    Click="NacistZnovu" />
+            <TextBlock Text="Studenti" FontSize="20" FontWeight="SemiBold" />
+        </DockPanel>
+
+        <DataGrid x:Name="Seznam" Grid.Row="1" AutoGenerateColumns="False"
+                  IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False"
+                  SelectionMode="Single" SelectionChanged="PriVyberu"
+                  AutomationProperties.Name="Seznam studentů">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Width="Auto" Binding="{Binding Id}" />
+                <DataGridTextColumn Header="Jméno" Width="*" Binding="{Binding Jmeno}" />
+                <DataGridTextColumn Header="Příjmení" Width="*" Binding="{Binding Prijmeni}" />
+                <DataGridTextColumn Header="Věk" Width="Auto" Binding="{Binding Vek}" />
+                <DataGridTextColumn Header="Třída" Width="Auto" Binding="{Binding Trida}" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel x:Name="Formular" Grid.Row="2" Margin="0,12,0,0" IsEnabled="False">
+            <UniformGrid Columns="4" Margin="0,0,0,12">
+                <StackPanel Margin="0,0,8,0">
+                    <Label Content="_Jméno" Target="{Binding ElementName=Jmeno}" />
+                    <TextBox x:Name="Jmeno" />
+                </StackPanel>
+                <StackPanel Margin="0,0,8,0">
+                    <Label Content="_Příjmení" Target="{Binding ElementName=Prijmeni}" />
+                    <TextBox x:Name="Prijmeni" />
+                </StackPanel>
+                <StackPanel Margin="0,0,8,0">
+                    <Label Content="_Věk" Target="{Binding ElementName=Vek}" />
+                    <TextBox x:Name="Vek" />
+                </StackPanel>
+                <StackPanel>
+                    <Label Content="_Třída" Target="{Binding ElementName=Trida}" />
+                    <TextBox x:Name="Trida" />
+                </StackPanel>
+            </UniformGrid>
+            <WrapPanel>
+                <Button Content="Vy_čistit formulář" Padding="10,4" Margin="0,0,8,6" Click="Vycistit" />
+                <Button x:Name="PridatTlacitko" Content="Při_dat" Padding="10,4" Margin="0,0,8,6" Click="Pridat" />
+                <Button x:Name="UlozitTlacitko" Content="_Uložit změny" Padding="10,4" Margin="0,0,8,6"
+                        IsEnabled="False" Click="Ulozit" />
+                <Button x:Name="SmazatTlacitko" Content="_Smazat" Padding="10,4" Margin="0,0,0,6"
+                        IsEnabled="False" Click="Smazat" />
+            </WrapPanel>
+        </StackPanel>
+
+        <TextBlock x:Name="Stav" Grid.Row="3" Margin="0,8,0,0" TextWrapping="Wrap" />
+    </Grid>
+</Window>
