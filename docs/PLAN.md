@@ -1,6 +1,6 @@
 # Plán dokončení a kontrola kvality
 
-> **Aktuální priorita od 22. 9. 2026:** naplánovat úpravy rozhraní a vzhledu se zaměřením na čitelnost a formátování pro studium. Detailní návrh, etapy a akceptační kritéria jsou v [plánu rozhraní](UI-PLAN.md). Rozsáhlé doplňování učiva a přepracování literárních rozborů se v této etapě neprovádí.
+> **Aktuální stav k 12. 12. 2026.** Navigace, filtrování a přímé odkazy na cvičení jsou zavedené. Programování je přepracované podle 13 okruhů a 53 cvičení od vyučující. Přednost má ověření školních dokumentů pro rok 2027 a další věcná kontrola studijních materiálů.
 
 Výchozí audit: 8. 9. 2026. Aktualizace plánu: 10. 9. 2026. Cíl stanovený uživatelem: dokončit a průběžně dokumentovat studijní web pro **jaro a podzim 2027**, SŠTE Brno, Olomoucká, obor 18-20-M/01 Informační technologie.
 
@@ -14,12 +14,12 @@ Původní audit zjistil zástupné texty v AJ a literatuře, chybějící výkla
 |---|---|---|
 | Pravidla a zdroje | Průvodce 2027 odděluje celostátní pravidla od školních podkladů 2026; doložen interval jarních testů 3.–6. 5. 2027 | Doplnit podzimní termíny, schéma jednotlivých testů a školní dokumenty 2027 po zveřejnění |
 | Angličtina | Všech 20 témat má osnovu, slovníček, modelový projev a procvičení | Věcná a jazyková revize, zpřesňování podle školních pracovních listů |
-| Odborné předměty | 26 ASW a 26 PSP témat obsahuje výklad, praktický příklad a otázky; PSP 7 a 21 mají spuštěné ukázky s ověřeným výstupem | Rozšiřovat ověřené příklady o další témata; ověřit datovou vazbu také v okně WPF |
+| Odborné předměty | 26 témat ASW, 13 témat počítačových sítí a 13 okruhů C#. Programování má cvičení od vyučující. | Ověřit shodu sítí a ASW se školním dokumentem IT4 a postupně kontrolovat odborné příklady |
 | Literatura | Všech 97 položek má přehled, rozsah četby, kontext, kompozici, postavy, děj, jazyk a otázky | Revize podle vydání, potvrzení rozsahu výborů a cyklů, rozpracování vlastního výběru 20 knih |
 | Rozšířené literární rozbory | První vlna zahrnuje 24 katalogových děl s rozborem, cvičným pracovním listem a dvěma PDF | Dalších 73 položek má dosavadní studijní přehled |
-| Maturitní práce | Metodika od zadání po obhajobu, osnova dokumentace a vzor ověření | Doplnit podle skutečného schváleného zadání, vedoucího a školních pokynů |
+| Maturitní práce | Metodika od zadání po obhajobu, osnova a formát podle dodaného vzoru, příklady ověření | Doplnit konkrétní schválené zadání a pokyny pro odevzdání |
 | Navigace a dokumentace | Úvod s předměty, přímá navigace, studijní plán, dokumentace a ověření ovládání na počítači i mobilní šířce | Dále ověřovat při změnách šablon; nejde o úplný audit přístupnosti |
-| Technické dokončení | Zola 0.23.4, Pagefind 1.5.2, 22 úspěšných testů a místní sestavení pro produkci, kořen i podcestu | Vzdálené nasazení zatím neprovedeno; výsledky a omezení jsou v `OVERENI.md` |
+| Technické dokončení | Zola 0.23.4, Pagefind 1.5.2 a místní kontroly podle [protokolu](OVERENI.md) | Zkontrolovat změny po příštím vydání webu |
 
 „Připravený“ znamená, že výstup existuje v projektu. Samotný počet souborů nebo úspěšný technický test nepotvrzuje správnost každé věty učebního textu. Stav ověření se přebírá výhradně z [protokolu](OVERENI.md).
 
@@ -48,7 +48,7 @@ Dalších 73 katalogových položek zachovává dosavadní studijní přehledy. 
 
 Z kontroly použitelnosti vycházejí dvě konkrétní další úpravy:
 
-- **Řešené odborné příklady:** IPv4 (PSP 7) a kolekce C# (PSP 21) mají od 10. 9. postup, očekávaný výstup, varianty k procvičení a provedené ověření. Další krok je datová vazba WPF s kontrolou skutečné změny v okně; konzolový test událostí ji nenahrazuje. Ostatní příklady je potřeba ověřit postupně.
+- **Řešené odborné příklady.** Z podkladů od vyučující je k dispozici 33 konzolových řešení, sedm řešení WPF, dva skripty SQLite, tři postupy pro Git a samostatný projekt CRUD. [Řešené příklady a archivy](../content/posts/resene-priklady-csharp.md) · [Protokol ověření](OVERENI.md)
 - **Tisk pro studium:** ověřit světlý výstup, tabulky a dlouhé články; navrhnout tisk s kontrolními odpověďmi a po tisku obnovit stav rozbalených částí. Zatím není ověřen kompletní tiskový tok.
 
 Průběžné obsahové a provozní kroky:
