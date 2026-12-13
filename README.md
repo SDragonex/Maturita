@@ -11,16 +11,16 @@ Studijní web pro **jaro a podzim 2027**, SŠTE Brno, Olomoucká, obor 18-20-M/0
 | Anglický jazyk | 20 témat | [Osnovy, slovní zásoba, modelové projevy a procvičení](content/posts/anglicky-jazyk.md) |
 | Český jazyk a literatura | 97 položek | [Studijní přehledy ke školnímu seznamu](content/posts/cesky-jazyk-literatura.md) |
 | Aplikační software | 26 témat | [Výklad, příklady a otázky](content/posts/aplikacni-software.md) |
-| Počítačové sítě a programování | 26 témat | [Výklad, příklady a otázky](content/posts/site-a-programovani.md) |
+| Počítačové sítě a programování | 13 témat sítí a 13 okruhů C# | [Výklad a 53 cvičení z programování](content/posts/site-a-programovani.md) |
 | Maturitní práce | Metodika pro 7 oblastí | [Návrh, realizace, dokumentace a obhajoba](content/posts/maturitni-prace.md) |
 
 Celkem jde o **169 studijních stránek** a společné průvodce. U 24 literárních děl je rozpracovaný rozbor a cvičný pracovní list. Každý z nich lze stáhnout jako samostatné PDF. Rozbory pracují s konkrétními zdroji a doplňují vlastní četbu. Modelové osobní odpovědi v AJ jsou fiktivní. Vlastní zadání maturitní práce v projektu není.
 
 ## Platnost pro rok 2027
 
-MŠMT stanovilo jarní didaktické testy na **3.–6. května 2027**. Konkrétní den a čas každého předmětu z tohoto intervalu nevyplývá. Přesné podzimní termíny a školní rozpis pro rok 2027 zatím nejsou v projektu doloženy. [Sdělení MŠMT](https://msmt.gov.cz/media/wp-content/uploads/2025/11/Konkretni-terminy-jaro-2027.pdf).
+Jarní didaktické testy se konají **3.–6. května 2027**. Dny a časy jednotlivých předmětů určuje jednotné zkušební schéma. Škola uvádí duben pro písemky ČJL a AJ. Přesné termíny ústních zkoušek a obhajob IT4A a IT4B zatím nezveřejnila. Zdroje ověřeny 12. 12. 2026. [Kalendář CERMAT](https://maturita.cermat.gov.cz/menu/maturitni-zkouska/maturitni-kalendar.html) · [Rozpis školy](https://www.sstebrno.cz/pro-studenty/maturity/)
 
-Školní soubory [MZ-AJ.pdf](static/MZ-AJ.pdf), [MZ-KNIHY.pdf](static/MZ-KNIHY.pdf) a [MZ-IT.pdf](static/MZ-IT.pdf) jsou **archivní podklady pro rok 2026**. Jejich témata a číslování tvoří základ obsahu; platnost pro rok 2027 musí potvrdit aktuální dokumenty školy. Přihlášky, pravidla a zdroje se udržují v [průvodci maturitou](content/posts/jak-maturita-funguje.md), jehož poslední kontrola zdrojů je z 9. 9. 2026.
+Obsah a číslování vycházejí ze [seznamu četby 2025/2026](static/MZ-KNIHY.pdf), [témat AJ pro rok 2026](static/MZ-AJ.pdf) a [témat IT pro rok 2026](static/MZ-IT.pdf). Programování používá podrobnější okruhy MO27 a cvičení od vyučující. Odkazy na školní originály a stav ověření jsou v [průvodci maturitou 2027](content/posts/jak-maturita-funguje.md).
 
 ## Lokální sestavení
 
@@ -41,7 +41,7 @@ npx playwright install chromium --only-shell
 py -3 scripts/build.py
 ```
 
-Příkaz provede testy, kontrolu zdrojového obsahu, kontrolu Zoly, sestavení, indexaci Pagefind, export rozborů a pracovních listů do složek `public/pdf/rozbory/` a `public/pdf/pracovni-listy/` a kontrolu vygenerovaných odkazů a souborů. Při chybě se zastaví. Produkční výstup je v ignorované složce `public/` a používá `base_url` z `config.toml`.
+Příkaz provede testy, kontrolu zdrojového obsahu, kontrolu Zoly, sestavení, indexaci Pagefind, export rozborů a pracovních listů do složek `public/pdf/rozbory/` a `public/pdf/pracovni-listy/` a kontrolu vygenerovaných odkazů a souborů. Ze složky `examples/` vytvoří také [archivy konzolových, WPF a SQL příkladů](content/posts/resene-priklady-csharp.md) ke stažení. Při chybě se sestavení zastaví. Produkční výstup je v ignorované složce `public/` a používá `base_url` z `config.toml`.
 
 Na systémech bez spouštěče `py` použij `python3 scripts/build.py`. Postup i řešení potíží popisuje [údržba a architektura](docs/UDRZBA.md). Výsledky skutečně provedených kontrol jsou odděleně v [protokolu ověření](docs/OVERENI.md).
 
@@ -59,6 +59,7 @@ Otevři [lokální náhled](http://127.0.0.1:8765/Maturita/). Server ukonči pom
 ```text
 content/aj/, cjl/, asw/, psp/  Jednotlivá studijní témata
 content/posts/                Rozcestníky, pravidla a metodiky
+examples/                     Zdrojový kód praktických příkladů
 templates/                    HTML šablony Tera
 sass/                         Styly kompilované Zolou
 static/                       PDF, obrázky a další kopírované soubory
