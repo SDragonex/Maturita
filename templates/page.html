@@ -5,7 +5,6 @@
 <!-- Primary Meta Tags -->
 {% if page.description %} {% set description = page.description %} {%- elif page.summary %} {% set description = page.summary %} {% else %} {% set description = page.content %} {% endif %}
 <meta name="description" content="{{ description | striptags | truncate(length=160) }}" />
-<meta name="author" content="{{ config.extra.author }}" />
 
 <!-- Open Graph / Facebook -->
 <meta property="og:title" content="{{ page.title }} | {{ config.title }}" />
