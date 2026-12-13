@@ -1,0 +1,31 @@
+<UserControl x:Class="CSharpCviceniWpf.UpravaProduktu"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel Margin="16" MaxWidth="320" HorizontalAlignment="Left">
+        <TextBlock Text="{Binding Nazev}" FontSize="20" FontWeight="SemiBold" />
+        <Label Content="_Cena za kus" Target="{Binding ElementName=CenaVstup}" Margin="0,6,0,0" />
+        <TextBox x:Name="CenaVstup"
+                 Text="{Binding Cena, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}" />
+        <Label Content="_Množství" Target="{Binding ElementName=MnozstviVstup}" />
+        <TextBox x:Name="MnozstviVstup"
+                 Text="{Binding Mnozstvi, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}" />
+        <TextBlock x:Name="Celkem" Text="{Binding VyslednaCena, StringFormat=Celkem {0:F2} Kč}"
+                   FontWeight="SemiBold" Margin="0,12,0,0" />
+        <TextBlock x:Name="ChybaVstupu" Text="Zadej nezápornou cenu a nezáporný celý počet kusů v povoleném rozsahu."
+                   TextWrapping="Wrap" Margin="0,6,0,0">
+            <TextBlock.Style>
+                <Style TargetType="TextBlock">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding ElementName=CenaVstup, Path=(Validation.HasError)}" Value="True">
+                            <Setter Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding ElementName=MnozstviVstup, Path=(Validation.HasError)}" Value="True">
+                            <Setter Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBlock.Style>
+        </TextBlock>
+    </StackPanel>
+</UserControl>
