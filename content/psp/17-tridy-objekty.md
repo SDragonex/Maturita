@@ -1,7 +1,8 @@
 +++
-title = "PSP 17 – Objektově orientovaný přístup, třídy, metody, atributy, konstruktor"
-description = "Objektově orientovaný přístup, třídy, metody, atributy, konstruktor – výklad, praktický příklad a ověření znalostí."
+title = "4. Objektově orientované programování"
+description = "Třídy, objekty, konstruktory, vlastnosti a zapouzdření. Praktické úlohy Student, Kniha, účet a Auto."
 date = 2026-09-09
+updated = 2026-12-12
 weight = 17
 [extra]
 author = "Dany Chaker"
@@ -10,35 +11,112 @@ subject = "psp"
 status = "study"
 +++
 
-[← Seznam témat](@/posts/site-a-programovani.md)
-
 ## Co vysvětlit u zkoušky
 
-Třída definuje stav a chování, objekt je její instance. Pole ukládá stav, vlastnost poskytuje řízený přístup a metoda provádí operaci. Konstruktor připravuje platný počáteční stav. Přístupové modifikátory určují viditelnost členů. Zapouzdření znamená udržovat pravidla objektu, nikoli jen napsat private. Parametry metod předávají vstupy a návratová hodnota výstup. Rozliš školní obecné označení atribut jako vlastnost objektu od C# attributes, která představují metadata v hranatých závorkách. Instance jedné třídy mohou mít odlišné hodnoty.
+- Třída popisuje data a chování, objekt je její konkrétní instance. Pole třídy uchovává hodnotu, vlastnost určuje, jak se k hodnotě přistupuje, a metoda provádí operaci. Konstruktor má název třídy a nastavuje počáteční stav při použití `new`.
+- `public` zpřístupní člen volajícímu, `private` ho nechá uvnitř typu, `protected` jej zpřístupní také odvozeným třídám. Zapouzdření udržuje pravidla stavu uvnitř objektu. Účet například kontroluje operace, které smějí změnit zůstatek.
+- Instanční člen patří objektu. Člen `static` patří třídě a lze ho používat bez instance. Počítadlo vytvořených aut tedy sdílejí všechny objekty `Auto`.
 
 ## Praktický příklad
 
-Navrhni Trida Ucet s privátním zůstatkem, veřejným čtením a metodou Vloz. Konstruktor a metoda nesmějí přijmout zápornou částku, pokud ji model zakazuje. Vytvoř dva objekty a ověř, že vklad do jednoho nemění druhý.
+U účtu z úlohy 4.3 se zůstatek mění při vkladu nebo výběru. Výběr, který se nepodaří, vrátí `false` a zůstatek ponechá.
+
+```csharp
+var ucet = new BankovniUcet("Jan", "123456/0100");
+ucet.VlozitCastku(500m);
+Console.WriteLine(ucet.VybratCastku(600m)); // False
+ucet.VybratCastku(150m);
+ucet.VypisZustatek(); // 350 Kč
+
+public class BankovniUcet
+{
+    public string Majitel { get; }
+    public string CisloUctu { get; }
+    public decimal Zustatek { get; private set; }
+
+    public BankovniUcet(string majitel, string cisloUctu)
+    {
+        Majitel = majitel;
+        CisloUctu = cisloUctu;
+    }
+
+    public void VlozitCastku(decimal castka)
+    {
+        if (castka <= 0)
+            throw new ArgumentOutOfRangeException(nameof(castka));
+
+        Zustatek += castka;
+    }
+
+    public bool VybratCastku(decimal castka)
+    {
+        if (castka <= 0 || castka > Zustatek)
+            return false;
+
+        Zustatek -= castka;
+        return true;
+    }
+
+    public void VypisZustatek() => Console.WriteLine($"{Zustatek} Kč");
+}
+```
 
 ## Časté chyby
 
-Veřejná měnitelná pole mohou obejít pravidla. Konstruktor nemá návratový typ a nezaměňuje se s běžnou metodou.
+Veřejný setter u zůstatku umožní obejít ověření. Bez `static` má každý objekt vlastní hodnotu počítadla. Statická metoda potřebuje pro přístup k instančnímu členu konkrétní objekt.
 
 ## Otázky k procvičení
 
-Proč chránit změnu zůstatku metodou? Jak se liší třída a instance?
+[Stažení a spuštění konzolového projektu](@/posts/resene-priklady-csharp.md#konzolove-ulohy)
 
-<details>
-<summary>Kontrola odpovědi</summary>
+### 4.1 Třída Student
 
-Metoda může ověřit pravidla před změnou. Třída popisuje typ, instance konkrétní stav v paměti.
+Vytvoř třídu `Student` se jménem, příjmením, věkem a třídou. Přidej konstruktor a metodu `VypisInformace()`. Ve vstupním bodě programu vytvoř alespoň tři studenty a vypiš údaje každého.
 
-</details>
+{{<worked_example
+  number="4.1"
+  path="examples/csharp-konzole/Objekty/TridaStudent.cs"
+  postup="Konstruktor při vytvoření uloží údaje do vlastností. Smyčka volá `VypisInformace` na každém objektu zvlášť."
+  kontrola="Na výstupu jsou tři různí studenti a u každého jeho věk a třída."
+  console={true}
+/>}}
 
-## Samostatný úkol
+### 4.2 Třída Kniha
 
-Zpracuj uvedený příklad bez čtení výkladu. Potom změň jeden vstup nebo podmínku a vysvětli, co se změní ve výsledku. Ulož výstup a připoj krátké zdůvodnění svého postupu.
+Doplň vlastnosti `Nazev`, `Autor`, `RokVydani` a `Cena`. Vytvoř několik knih a přes `VypisInformace()` vypiš jejich údaje.
+
+{{<worked_example
+  number="4.2"
+  path="examples/csharp-konzole/Objekty/TridaKniha.cs"
+  postup="Názvy, autory, roky a cvičné ceny ulož do instančních vlastností. Metoda sestaví výpis z hodnot daného objektu."
+  kontrola="Výpis obsahuje dva řádky pro Kytici a Máj. Obě ceny mají dvě desetinná místa."
+  console={true}
+/>}}
+
+### 4.3 Bankovní účet
+
+Napiš `BankovniUcet` s majitelem, číslem účtu a zůstatkem. Vložení, výběr a výpis zpřístupni metodami `VlozitCastku()`, `VybratCastku()` a `VypisZustatek()`. Ověř, že vnější kód může zůstatek přečíst a že jej smí změnit pouze operace účtu.
+
+{{<worked_example
+  number="4.3"
+  path="examples/csharp-konzole/Objekty/BankovniUcet.cs"
+  postup="Zůstatek má soukromý setter. Záporný nebo nulový vklad i výběr vyšší než zůstatek operace odmítne."
+  kontrola="Po vkladu 500 Kč se výběr 600 Kč zamítne. Po následném výběru 150 Kč je zůstatek 350 Kč."
+  console={true}
+/>}}
+
+### 4.4 Statický člen
+
+Vytvoř `Auto` se značkou, modelem a rokem výroby. Statickým členem počítej vytvořené objekty. Po třech voláních `new Auto(…)` má počítadlo ukázat 3.
+
+{{<worked_example
+  number="4.4"
+  path="examples/csharp-konzole/Objekty/StatickyClen.cs"
+  postup="Statická vlastnost `Pocet` patří třídě `Auto`. Každé volání konstruktoru ji zvýší o jedna."
+  kontrola="Ukázka po vytvoření tří aut vypíše tři různé objekty a hodnotu `Auto.Pocet` rovnou 3."
+  console={true}
+/>}}
 
 ## Zdroje a platnost
 
-Číslování podle [školního PDF pro rok 2026](../../MZ-IT.pdf); použití témat pro rok 2027 čeká na potvrzení školy. [Odborné zdroje a doporučení k ověřování](@/posts/odborne-zdroje.md).
+Okruh a zadání vycházejí z podkladů od vyučující [Programování v C#](@/posts/site-a-programovani.md#programovani-v-c).
