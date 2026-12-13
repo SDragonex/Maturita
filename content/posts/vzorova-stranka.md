@@ -260,6 +260,5 @@ Obrázky v textu využívají sémantický prvek `figure` s čitelným popiskem 
   <div class="sources-meta">
     <span>Ověřeno: 16. 10. 2026</span>
     <span>Platnost podkladů: jaro a podzim 2027</span>
-    <span>Autor design systému: Dany Chaker</span>
   </div>
 </section>
