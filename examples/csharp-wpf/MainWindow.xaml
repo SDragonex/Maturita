@@ -1,0 +1,15 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:cviceni="clr-namespace:CSharpCviceniWpf"
+        Title="Cvičení ve WPF" Width="860" Height="560"
+        MinWidth="700" MinHeight="480" WindowStartupLocation="CenterScreen">
+    <TabControl Margin="16" TabStripPlacement="Left">
+        <TabItem Header="7.1 Přihlášení"><cviceni:Prihlaseni /></TabItem>
+        <TabItem Header="7.2 Kalkulačka"><cviceni:Kalkulacka /></TabItem>
+        <TabItem Header="7.3 Registrace"><cviceni:Registrace /></TabItem>
+        <TabItem Header="8.1 Počítadlo"><cviceni:Pocitadlo /></TabItem>
+        <TabItem Header="8.2 Evidence studentů"><cviceni:EvidenceStudentu /></TabItem>
+        <TabItem Header="8.3 Úprava produktu"><cviceni:UpravaProduktu /></TabItem>
+        <TabItem Header="8.4 Nákupní seznam"><cviceni:NakupniSeznam /></TabItem>
+    </TabControl>
+</Window>
