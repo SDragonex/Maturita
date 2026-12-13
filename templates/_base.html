@@ -36,10 +36,13 @@
       });
     }
     const systemScheme = () => window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    applyTheme(readSavedTheme() || systemScheme());
+    let themePreference = readSavedTheme() || 'system';
+    let readingSize = '18';
+    applyTheme(themePreference === 'system' ? systemScheme() : themePreference);
     try {
       const savedSize = localStorage.getItem('reading-size');
       if (savedSize && ['18', '20', '22'].includes(savedSize)) {
+        readingSize = savedSize;
         document.documentElement.style.setProperty('--reading-size', savedSize + 'px');
       }
     } catch (_) {}
@@ -196,7 +199,7 @@
     {% endif %}
 
     <div id="main" class="main-wrapper{% if current_path == '/' %} home-wrapper{% endif %}">
-      <div id="main-content" tabindex="-1" class="reading-area content animated fadeIn{% if current_path == '/' %} home-content{% endif %}">
+      <div id="main-content" tabindex="-1" class="reading-area content{% if current_path == '/' %} home-content{% endif %}">
         {% block content %}{% endblock content %}
       </div>
       {% if current_path != "/" %}
@@ -239,38 +242,39 @@
       }
     }
 
-    function syncThemeChoices(activePref) {
-      const pref = activePref || (localStorage.getItem('theme-pref') || 'system');
+    function syncThemeChoices() {
       ['system', 'light', 'dark'].forEach(k => {
         const btn = document.getElementById('theme-choice-' + k);
-        if (btn) btn.setAttribute('aria-pressed', String(k === pref));
+        if (btn) btn.setAttribute('aria-pressed', String(k === themePreference));
       });
     }
 
     function setThemePreference(pref) {
-      if (pref === 'system') {
-        try {
-          localStorage.setItem('theme-pref', 'system');
+      themePreference = pref;
+      try {
+        localStorage.setItem('theme-pref', pref);
+        if (pref === 'system') {
           localStorage.removeItem('theme');
-        } catch (_) {}
-        applyTheme(systemScheme());
-      } else {
-        try {
-          localStorage.setItem('theme-pref', pref);
+        } else {
           localStorage.setItem('theme', pref);
-        } catch (_) {}
-        applyTheme(pref);
-      }
-      syncThemeChoices(pref);
+        }
+      } catch (_) {}
+      applyTheme(pref === 'system' ? systemScheme() : pref);
+      syncThemeChoices();
+    }
+
+    function syncReadingSizeChoices() {
+      document.querySelectorAll('[data-size]').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.size === readingSize));
+      });
     }
 
     function setReadingSize(size) {
       const s = String(size);
       if (!['18', '20', '22'].includes(s)) return;
+      readingSize = s;
       document.documentElement.style.setProperty('--reading-size', s + 'px');
-      document.querySelectorAll('[data-size]').forEach(btn => {
-        btn.setAttribute('aria-pressed', String(btn.dataset.size === s));
-      });
+      syncReadingSizeChoices();
       try { localStorage.setItem('reading-size', s); } catch (_) {}
     }
 
@@ -283,12 +287,7 @@
       const dialog = document.getElementById('reading-dialog');
       if (dialog) {
         syncThemeChoices();
-        try {
-          const currentSize = localStorage.getItem('reading-size') || '18';
-          document.querySelectorAll('.size-choices button').forEach(btn => {
-            btn.setAttribute('aria-pressed', String(btn.dataset.size === currentSize));
-          });
-        } catch (_) {}
+        syncReadingSizeChoices();
         dialog.showModal();
         dialog.querySelector('.dialog-close')?.focus();
       }
@@ -389,18 +388,12 @@
     });
 
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-      const pref = localStorage.getItem('theme-pref');
-      if (!pref || pref === 'system') {
+      if (themePreference === 'system') {
         applyTheme(systemScheme());
       }
     });
 
-    try {
-      const initialSize = localStorage.getItem('reading-size') || '18';
-      document.querySelectorAll('.size-choices button').forEach(btn => {
-        btn.setAttribute('aria-pressed', String(btn.dataset.size === initialSize));
-      });
-    } catch (_) {}
+    syncReadingSizeChoices();
 
 
     document.addEventListener("DOMContentLoaded", function() {
