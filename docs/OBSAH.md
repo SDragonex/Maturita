@@ -1,13 +1,13 @@
 # Obsah a zdroje
 
-Stav inventáře: 10. 9. 2026. Projekt obsahuje **169 studijních témat**. Počty jsou vlastností místních školních podkladů pro rok 2026, nikoli dosud potvrzeným rozsahem zkoušek 2027.
+Stav inventáře k 12. 12. 2026. Projekt obsahuje **169 studijních témat**. Počty popisují obsah webu. Úplný rozsah zkoušek 2027 čeká na školní podklady.
 
 | Složka | Počet | Rozcestník | Podklad |
 |---|---:|---|---|
 | `content/aj/` | 20 | [Anglický jazyk](../content/posts/anglicky-jazyk.md) | [MZ-AJ.pdf](../static/MZ-AJ.pdf) |
 | `content/cjl/` | 97 | [ČJL](../content/posts/cesky-jazyk-literatura.md) | [MZ-KNIHY.pdf](../static/MZ-KNIHY.pdf) |
 | `content/asw/` | 26 | [Aplikační software](../content/posts/aplikacni-software.md) | [MZ-IT.pdf](../static/MZ-IT.pdf) |
-| `content/psp/` | 26 | [Sítě a programování](../content/posts/site-a-programovani.md) | [MZ-IT.pdf](../static/MZ-IT.pdf) |
+| `content/psp/` | 13 témat sítí a 13 okruhů C# | [Sítě a programování](../content/posts/site-a-programovani.md) | [MZ-IT.pdf](../static/MZ-IT.pdf) pro sítě, MO27 a 53 cvičení od vyučující pro C# |
 
 Každý rozcestník odkazuje na celou svou sadu. Soubory `_index.md` definují sekce a do počtu témat nepatří. Metodiky a rozcestníky v `content/posts/` jsou navíc.
 
@@ -17,6 +17,8 @@ Každý rozcestník odkazuje na celou svou sadu. Soubory `_index.md` definují s
 |---|---|
 | Celostátní pravidla a termíny | MŠMT a CERMAT; konkrétní odkazy a datum kontroly jsou v [průvodci](../content/posts/jak-maturita-funguje.md) |
 | Školní témata, seznam knih, formy zkoušek | Archivní PDF 2026; pro rok 2027 čekají na potvrzení aktuálními dokumenty [školy](https://www.sstebrno.cz/pro-studenty/maturity/) |
+| Programování v C# | Podrobné okruhy a cvičení od vyučující. Čísla 1–13 označují pořadí v MO27, v souborech PSP slouží čísla 14–26 k řazení za sítěmi. |
+| Dokumentace maturitní práce | Vzorová šablona pro IT s titulní stranou „Brno 2025“. Osnova a formátování jsou shrnuté v [metodice](../content/posts/maturitni-prace.md). |
 | Obecná osnova ústní zkoušky z ČJL | Místní dokument CERMAT/CZVV z roku 2014, verze 1.0; podklad pro rozšířené rozbory a pracovní listy. Školní podmínky 2027 se ověřují samostatně |
 | Literární fakta a interpretace | Především konkrétní přečtené vydání; bibliografie z katalogu, interpretace doložená ukázkou |
 | Technické postupy | Dokumentace výrobce nebo specifikace pro použitou verzi; výsledek vlastního pokusu |
@@ -51,7 +53,7 @@ Nadpis stránky vykresluje šablona; vlastní výklad začíná nadpisem druhé 
 
 **ASW a PSP:** vysvětlení principu, praktický příklad, časté chyby, procvičení a samostatný úkol. Popis řešení není dokladem spuštění programu či konfigurace. U skutečně provedeného úkolu eviduj verzi nástroje, vstup, postup, očekávání a výsledek.
 
-Od 10. 9. 2026 mají PSP 7 (IPv4) a PSP 21 (kolekce C#) konkrétní spuštěné ukázky a zkontrolované výstupy, viz [protokol](OVERENI.md). Výpočet adres nedokládá síťovou konektivitu a konzolové události nejsou testem vykreslení WPF. Další témata tím nejsou automaticky ověřena. Datum `updated` se u aktualizovaného článku zobrazuje v záhlaví a v metadatech změny.
+Výsledky spuštění odborných ukázek eviduje [protokol](OVERENI.md). Datum `updated` se u aktualizovaného článku zobrazuje v záhlaví a v metadatech změny.
 
 **Maturitní práce:** společná metodika popisuje zadání, návrh, realizaci, dokumentaci, ověření a obhajobu. Konkrétní cíle, termíny a kritéria se doplní až podle schváleného zadání.
 
