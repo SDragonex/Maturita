@@ -1,6 +1,6 @@
 "use strict";
 
-const catalogFilterKeys = ['q', 'cat', 'worksheet'];
+const catalogFilterKeys = ['q', 'cat'];
 
 // 1. Study subject and return links
 (() => {
@@ -343,20 +343,18 @@ const catalogFilterKeys = ['q', 'cat', 'worksheet'];
       const url = link.href;
       const topic = metadata.get(url);
       const text = normalize(`${row.textContent} ${topic?.aliases || ''}`);
-      const hasWorksheet = topic?.worksheet !== undefined;
-      if (hasWorksheet) {
+      if (topic?.worksheet !== undefined) {
         const note = document.createElement('span');
         note.className = 'catalog-materials';
         note.textContent = 'Rozbor a pracovní list';
         link.appendChild(note);
       }
-      return { row, link, url, text, hasWorksheet, number: row.cells[0].textContent.trim() };
+      return { row, link, url, text, number: row.cells[0].textContent.trim() };
     });
   });
   const total = groups.reduce((sum, group) => sum + group.rows.length, 0);
   const input = toolbar.querySelector('#catalog-query');
   const select = toolbar.querySelector('select');
-  const worksheet = toolbar.querySelector('#catalog-worksheet');
   const status = toolbar.querySelector('[role="status"]');
   const clear = toolbar.querySelector('button');
 
@@ -380,14 +378,12 @@ const catalogFilterKeys = ['q', 'cat', 'worksheet'];
     const params = new URLSearchParams();
     if (searchText) params.set('q', searchText);
     if (select.value) params.set('cat', select.value);
-    if (worksheet?.checked) params.set('worksheet', '1');
     const topicSearch = params.size ? `?${params}` : '';
     let count = 0;
     groups.forEach((group, index) => {
       let matches = 0;
-      group.entries.forEach(({ row, link, url, text, number, hasWorksheet }) => {
+      group.entries.forEach(({ row, link, url, text, number }) => {
         const visible = (select.value === '' || select.value === String(index)) &&
-          (!worksheet?.checked || hasWorksheet) &&
           (byNumber ? Number(number) === Number(query) : tokens.every(token => text.includes(token)));
         row.hidden = !visible;
         if (visible) {
@@ -402,7 +398,7 @@ const catalogFilterKeys = ['q', 'cat', 'worksheet'];
     });
 
     status.textContent = count ? `Zobrazeno ${count} z ${total}.` : 'Nic nenalezeno. Zkus jiný název, autora nebo zruš filtr.';
-    clear.disabled = !input.value && !select.value && !worksheet?.checked;
+    clear.disabled = !input.value && !select.value;
 
     if (updateHistory) {
       const url = new URL(location.href);
@@ -417,12 +413,10 @@ const catalogFilterKeys = ['q', 'cat', 'worksheet'];
 
   input.addEventListener('input', () => filter(true));
   select.addEventListener('change', () => filter(true));
-  worksheet?.addEventListener('change', () => filter(true));
 
   function resetFilter() {
     input.value = '';
     select.value = '';
-    if (worksheet) worksheet.checked = false;
     filter(true);
   }
   clear.addEventListener('click', () => {
@@ -444,7 +438,6 @@ const catalogFilterKeys = ['q', 'cat', 'worksheet'];
     input.value = params.get('q') || '';
     select.value = params.get('cat') || '';
     if (select.selectedIndex === -1) select.value = '';
-    if (worksheet) worksheet.checked = params.get('worksheet') === '1';
     filter(false);
   }
 
