@@ -1,5 +1,15 @@
 # Protokol ověření
 
+## Kontrola veřejného webu a místních úprav k 13. 12. 2026
+
+Na GitHub Pages běžel commit `ade61be`. Všech 190 adres ze sitemap vrátilo HTTP 200. Šlo stáhnout 52 PDF a čtyři ZIPy. Devět scénářů v Chromiu prošlo. Na mobilu i počítači fungovalo hledání, návrat do filtrovaného katalogu, odkazy na procvičování a tisk pracovních listů. Při blokovaném úložišti se dialog Vzhled neotevřel. [Veřejný web](https://sdragonex.github.io/Maturita/) · [Běh GitHub Actions](https://github.com/SDragonex/Maturita/actions/runs/49141806420)
+
+Místní úpravy opravily dialog Vzhled, odkazy v rozcestníku a u Revizora a odstranily animaci, která po načtení schovávala obsah. Kontrola všech 194 výstupních HTML souborů potvrdila, že jméno autora zůstalo v patičce a v části O projektu. Opakované kredity se neobjevily ani v textu 52 kontrolovaných PDF.
+
+Produkční sestavení, místní náhled i sestavení v kořeni prošly včetně kontroly 169 studijních stránek, odkazů, vyhledávacího indexu a 25 testů Pythonu. V místním náhledu prošlo všech deset scénářů v Chromiu včetně nového testu dialogu Vzhled. Znovu se ověřilo 33 konzolových a sedm WPF úloh, oba příklady SQLite, tři postupy v Gitu a uložení a opětovné načtení dat ve WPF CRUD.
+
+Změny jsou zatím místní. Aktualizované akce GitHub Pages čekají na první vzdálený běh. Školní soubory pro rok 2027 vracely HTTP 403, takže otevřené termíny, kritéria a rozdíly v seznamech zůstávají k ověření.
+
 ## Řešené příklady C# k 13. 12. 2026
 
 [Přehled příkladů a archivů](../content/posts/resene-priklady-csharp.md) zahrnuje 45 nových řešení k zadáním od vyučující. U úlohy 9.3 je samostatný projekt CRUD. Sedm herních úloh zůstává k ověření v Unity.
