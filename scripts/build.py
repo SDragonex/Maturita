@@ -9,6 +9,7 @@ import sys
 import tomllib
 from pathlib import Path
 from urllib.parse import urlsplit
+from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 ZOLA_VERSION = '0.23.4'
@@ -49,6 +50,21 @@ def output_path(value: str) -> Path:
     return path
 
 
+def export_examples(output: Path) -> None:
+    destination = output / 'priklady'
+    destination.mkdir(parents=True, exist_ok=True)
+    for name in ('wpf-sqlite-crud', 'csharp-konzole', 'csharp-wpf', 'csharp-sql'):
+        source = ROOT / 'examples' / name
+        with ZipFile(destination / f'{name}.zip', 'w', compression=ZIP_DEFLATED) as archive:
+            for path in sorted(source.rglob('*')):
+                relative = path.relative_to(source)
+                if path.suffix not in {'.cs', '.csproj', '.xaml', '.sql'}:
+                    continue
+                if {'bin', 'obj'}.intersection(relative.parts) or not path.is_file():
+                    continue
+                archive.write(path, arcname=relative.as_posix())
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--zola', help='Path to the Zola 0.23.4 executable')
@@ -71,6 +87,7 @@ def main() -> int:
         run([sys.executable, '-B', 'scripts/check_content.py'])
         run([zola, 'check', '--skip-external-links'])
         run([zola, 'build', '--force', '--base-url', base_url, '--output-dir', str(output)])
+        export_examples(output)
         run([npx, '--cache', str(ROOT / 'temp/npm-cache'), '--yes', f'pagefind@{PAGEFIND_VERSION}',
              '--site', str(output), '--include-characters', '#'])
         run([node, 'scripts/export_pdfs.mjs', str(output), base_url])
