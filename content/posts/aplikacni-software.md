@@ -52,8 +52,3 @@ pdf = "MZ-IT.pdf"
 | 24 | [Dynamické webové stránky](@/asw/24-dynamicky-web.md) |
 | 25 | [Návrh databází](@/asw/25-navrh-databaze.md) |
 | 26 | [Projektové řízení](@/asw/26-projektove-rizeni.md) |
-
----
-
-> **Autor poznámek:** Dany Chaker
-> Střední škola technická a ekonomická, Brno, Olomoucká
