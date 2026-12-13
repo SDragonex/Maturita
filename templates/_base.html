@@ -336,13 +336,11 @@
         if (mode === 'all') {
           const qInput = document.getElementById('catalog-query');
           const catSelect = document.getElementById('catalog-category');
-          const worksheet = document.getElementById('catalog-worksheet');
           const prevQ = qInput ? qInput.value : '';
           const prevCat = catSelect ? catSelect.value : '';
-          window.previousPrintState = { type: 'catalog', prevQ, prevCat, worksheetChecked: worksheet?.checked };
+          window.previousPrintState = { type: 'catalog', prevQ, prevCat };
           if (qInput) qInput.value = '';
           if (catSelect) catSelect.value = '';
-          if (worksheet) worksheet.checked = false;
           qInput?.dispatchEvent(new Event('input'));
         }
       } else {
@@ -368,10 +366,8 @@
       if (window.previousPrintState.type === 'catalog') {
         const qInput = document.getElementById('catalog-query');
         const catSelect = document.getElementById('catalog-category');
-        const worksheet = document.getElementById('catalog-worksheet');
         if (qInput) qInput.value = window.previousPrintState.prevQ;
         if (catSelect) catSelect.value = window.previousPrintState.prevCat;
-        if (worksheet) worksheet.checked = window.previousPrintState.worksheetChecked;
         qInput?.dispatchEvent(new Event('input'));
       } else if (window.previousPrintState.type === 'study') {
         window.previousPrintState.openStates.forEach(item => {
