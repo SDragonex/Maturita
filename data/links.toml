@@ -2,7 +2,6 @@
 name = "Přátelé"
 items = [
     { name = "Marek Polák", url = "https://github.com/marekpolak3", description = "Spolužák ze SŠTE – AI, kód, jazyky.", avatar = "https://avatars.githubusercontent.com/u/239418787" },
-    { name = "samcejko", url = "https://github.com/samcejko", description = "Kámoš a spolužák ze SŠTE.", avatar = "https://avatars.githubusercontent.com/u/161358575" },
 ]
 desc = "Kámoši a spolužáci ze SŠTE"
 
