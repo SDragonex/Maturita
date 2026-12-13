@@ -103,11 +103,37 @@ class ValidationTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             self.make_site(root, 'aj/01-first/')
-            for name, nav in [('01-first', '<a rel="prev" href="../02-second/">wrong</a>'), ('02-second', '<a rel="next" href="../01-first/">wrong</a>')]:
+            for name, number, nav in [('01-first', 1, '<a rel="prev" href="../02-second/">wrong</a>'), ('02-second', 2, '<a rel="next" href="../01-first/">wrong</a>')]:
                 folder = root / 'aj' / name
                 folder.mkdir(parents=True)
-                (folder / 'index.html').write_text(f'<html lang="cs">{nav}</html>', encoding='utf-8')
+                (folder / 'index.html').write_text(f'<html lang="cs"><nav data-topic-order="{number}">{nav}</nav></html>', encoding='utf-8')
             self.assertTrue(any('topic navigation' in error for error in check(root, 'https://example.org/', require_search=False)))
+
+    def test_topic_order_is_independent_of_public_url(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_site(root, 'psp/20-original/')
+            topics = [
+                ('20-original', 1, '<a rel="next" href="../19-original/">next</a>'),
+                ('19-original', 2, '<a rel="prev" href="../20-original/">previous</a>'),
+            ]
+            for name, number, nav in topics:
+                folder = root / 'psp' / name
+                folder.mkdir(parents=True)
+                (folder / 'index.html').write_text(f'<html lang="cs"><nav data-topic-order="{number}">{nav}</nav></html>', encoding='utf-8')
+            self.assertEqual(check(root, 'https://example.org/', require_search=False), [])
+
+    def test_redirect_destination_is_validated(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_site(root, 'psp/16-cykly/')
+            folder = root / 'psp/16-cykly'
+            folder.mkdir(parents=True)
+            redirect = folder / 'index.html'
+            redirect.write_text('<meta http-equiv="refresh" content="0; url=../../tema/">', encoding='utf-8')
+            self.assertEqual(check(root, 'https://example.org/Maturita/', require_search=False), [])
+            redirect.write_text('<meta http-equiv="refresh" content="0; url=../missing/">', encoding='utf-8')
+            self.assertTrue(any('missing resource' in error for error in check(root, 'https://example.org/Maturita/', require_search=False)))
 
 
 if __name__ == '__main__':
