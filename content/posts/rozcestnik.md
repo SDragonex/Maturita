@@ -8,7 +8,6 @@ author = "Dany Chaker"
 pinned = true
 +++
 
-> **Autor:** Dany Chaker
 > **Škola:** SŠTE Brno, Olomoucká
 > **Obor:** 18-20-M/01 Informační technologie
 > **Zkušební období:** jaro a podzim 2027
@@ -50,7 +49,6 @@ pinned = true
 
 > [!NOTE]
 > Číslování programátorských okruhů vychází z podkladů od vyučující. Ostatní katalogy používají archiv školy. Rozpis zkoušek, odkazy a stav kontroly najdeš v [průvodci maturitou 2027](@/posts/jak-maturita-funguje.md).
-> Stránku spravuje Dany Chaker na GitHub Pages.
 
 ## Jak začít
 
