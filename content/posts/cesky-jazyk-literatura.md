@@ -160,8 +160,3 @@ Pro 24 katalogových děl jsou na stránce knihy k dispozici dva soubory PDF. Je
 | 95 | [Viewegh, M.: Báječná léta pod psa](@/cjl/95-bajecna-leta-pod-psa.md) |
 | 96 | [Werich, J. a Voskovec, J.: Osel a stín](@/cjl/96-osel-a-stin.md) |
 | 97 | [Wolker, J.: Těžká hodina](@/cjl/97-tezka-hodina.md) |
-
----
-
-> **Autor poznámek:** Dany Chaker
-> Střední škola technická a ekonomická, Brno, Olomoucká
