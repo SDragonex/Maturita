@@ -1,0 +1,43 @@
+<UserControl x:Class="CSharpCviceniWpf.NakupniSeznam"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <DataGrid x:Name="Seznam" ItemsSource="{Binding Polozky}" IsReadOnly="True"
+                  SelectionMode="Single" AutoGenerateColumns="False" CanUserAddRows="False"
+                  AutomationProperties.Name="Položky nákupu">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Název" Width="*" Binding="{Binding Nazev}" />
+                <DataGridTextColumn Header="Kusů" Width="Auto" Binding="{Binding Pocet}" />
+                <DataGridTextColumn Header="Cena za kus" Width="Auto" Binding="{Binding Cena, StringFormat={}{0:F2} Kč}" />
+                <DataGridTextColumn Header="Celkem" Width="Auto" Binding="{Binding Mezisoucet, StringFormat={}{0:F2} Kč}" />
+            </DataGrid.Columns>
+        </DataGrid>
+        <StackPanel Grid.Row="1" Margin="0,10,0,0">
+            <UniformGrid Columns="3">
+                <StackPanel Margin="0,0,8,0">
+                    <Label Content="_Název" Target="{Binding ElementName=Nazev}" />
+                    <TextBox x:Name="Nazev" />
+                </StackPanel>
+                <StackPanel Margin="0,0,8,0">
+                    <Label Content="_Počet kusů" Target="{Binding ElementName=Pocet}" />
+                    <TextBox x:Name="Pocet" />
+                </StackPanel>
+                <StackPanel>
+                    <Label Content="_Cena za kus" Target="{Binding ElementName=Cena}" />
+                    <TextBox x:Name="Cena" />
+                </StackPanel>
+            </UniformGrid>
+            <WrapPanel Margin="0,8,0,6">
+                <Button x:Name="PridatTlacitko" Content="Při_dat" Click="Pridat" Margin="0,0,8,0" Padding="12,4" />
+                <Button x:Name="OdebratTlacitko" Content="_Odebrat" Click="Odebrat" Padding="12,4" />
+            </WrapPanel>
+            <TextBlock x:Name="CelkemText" Text="{Binding Celkem, StringFormat=Celkem {0:F2} Kč}"
+                       FontWeight="SemiBold" />
+            <TextBlock x:Name="Stav" TextWrapping="Wrap" Margin="0,4,0,0" />
+        </StackPanel>
+    </Grid>
+</UserControl>
