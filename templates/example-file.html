@@ -1,0 +1,32 @@
+{% component example_file(path, language) %}
+<details class="collapse-block" data-pagefind-ignore>
+<summary class="collapse-summary"><span class="collapse-title">{{ path | split(pat="/") | last }}</span></summary>
+<div class="collapse-content">
+{{<example_code path={path} language={language} />}}
+</div>
+</details>
+{% endcomponent example_file %}
+
+{% component example_code(path, language) %}
+{% set code = load_data(path=path, format="plain") %}
+{{ ("```" ~ language ~ "\n" ~ code ~ "\n```") | markdown | safe }}
+{% endcomponent example_code %}
+
+{% component worked_example(number, path, postup, kontrola, language="csharp", xaml="", console=false) %}
+<details class="collapse-block" data-pagefind-ignore>
+<summary class="collapse-summary"><span class="collapse-title">Řešení {{ number }}</span></summary>
+<div class="collapse-content">
+<p>{{ postup | markdown(inline=true) | safe }}</p>
+<p>{{ kontrola | markdown(inline=true) | safe }}</p>
+{% if console %}
+<p>V konzolovém projektu spusť <code>dotnet run -- {{ number }}</code>.</p>
+{% endif %}
+{% if xaml %}
+<p><strong>{{ xaml | split(pat="/") | last }}</strong></p>
+{{<example_code path={xaml} language="xml" />}}
+{% endif %}
+<p><strong>{{ path | split(pat="/") | last }}</strong></p>
+{{<example_code path={path} language={language} />}}
+</div>
+</details>
+{% endcomponent worked_example %}
