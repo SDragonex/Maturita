@@ -7,7 +7,7 @@ updated = 2026-12-09
 
 ## Seznam pro rok 2027
 
-[Archivní seznam školy](../../MZ-KNIHY.pdf) obsahuje 97 položek a pravidla pro rok 2025/2026: 20 děl, nejméně dvě prózy, dvě poezie a dvě dramata; nejvýše dvě díla jednoho autora. Kategorie mají minima 2 / 3 / 4 / 5. **Pro rok 2027 tato pravidla zatím nejsou potvrzena.** Přehled na webu ponechává školní zařazení, i když například Faust I, Višňový sad a Pes baskervillský vyšly později, než naznačuje název příslušné kategorie.
+[Archivní seznam školy 2025/2026](../../MZ-KNIHY.pdf) obsahuje 97 položek. Pro uvedený rok požaduje 20 děl, nejméně dvě prózy, dvě poezie a dvě dramata a nejvýše dvě díla jednoho autora. Kategorie mají minima 2 / 3 / 4 / 5. **Pravidla výběru pro rok 2027 čekají na ověření v novém seznamu.** Katalog na webu používá původní školní zařazení z archivu. [Stav školních podkladů v průvodci](@/posts/jak-maturita-funguje.md)
 
 Osobní seznam nebyl dodán. Web proto neoznačuje žádných dvacet titulů za tvůj schválený výběr. Ke každé vybrané položce si zapiš číslo školy, přesný název, autora, kategorii, formu, vydání a překladatele. U spoluautorství počítej každého autora; neobcházej limit odlišným zápisem jména.
 
