@@ -3,7 +3,6 @@
 {% block canonical %}{{ config.base_url }}/{% endblock canonical %}
 {% block head %}
 <meta name="description" content="{{ config.description }}">
-<meta name="author" content="{{ config.extra.author }}">
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{ config.base_url }}/">
@@ -21,20 +20,7 @@
   "@type": "WebSite",
   "name": "{{ config.title }}",
   "url": "{{ config.base_url }}/",
-  "description": "{{ config.description }}",
-  "author": {
-    "@type": "Person",
-    "name": "{{ config.extra.author }}",
-    "url": "https://github.com/SDragonex"
-  },
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": {
-      "@type": "EntryPoint",
-      "urlTemplate": "{{ config.base_url }}/?q={search_term_string}"
-    },
-    "query-input": "required name=search_term_string"
-  }
+  "description": "{{ config.description }}"
 }
 </script>
 {% endblock head %}
