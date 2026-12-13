@@ -1,6 +1,6 @@
 +++
 title = "Český jazyk a literatura"
-description = "Školní seznam literárních děl k ústní maturitní zkoušce — příprava 2026/2027; seznam školy 2025/2026"
+description = "Katalog k přípravě na maturitu 2027 vychází z archivního školního seznamu četby 2025/2026."
 date = 2026-01-05
 
 [extra]
@@ -9,20 +9,22 @@ author = "Dany Chaker"
 pdf = "MZ-KNIHY.pdf"
 +++
 
-> **Příprava na rok 2027.** Přiložené školní PDF je podklad pro rok 2026. Platnost témat a kritérií pro jaro/podzim 2027 dosud není potvrzena. [Stav zdrojů a pravidel](@/posts/jak-maturita-funguje.md).
+> **Příprava na rok 2027.** Katalog vychází ze školního seznamu 2025/2026. Shoda s aktuálním seznamem a pravidly výběru čeká na ověření. [Rozpis a školní podklady pro rok 2027](@/posts/jak-maturita-funguje.md)
 
 
 ## Ústní maturitní zkouška z ČJL — příprava 2026/2027; seznam školy 2025/2026
 
 > SŠTE Brno, Olomoucká
 
-[Stáhnout PDF se seznamem](../../MZ-KNIHY.pdf)
+[Archiv školního seznamu četby 2025/2026 (PDF)](../../MZ-KNIHY.pdf)
 
 Pro 24 katalogových děl jsou na stránce knihy k dispozici dva soubory PDF. Jeden obsahuje rozbor díla, druhý cvičný pracovní list se dvěma ukázkami a vzorovým řešením.
 
 ---
 
 > [!IMPORTANT]
+> **Pravidla archivního seznamu 2025/2026**
+>
 > Žák vybírá **20 literárních děl** z nabídnutého seznamu.
 > Minimálně dvěma literárními díly musí být zastoupena próza, poezie, drama.
 > Seznam žáka může obsahovat **maximálně dvě díla od jednoho autora**.
