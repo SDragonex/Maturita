@@ -67,15 +67,13 @@ test('návrat z knihy obnoví všechny filtry katalogu', async () => {
     await page.goto(catalogUrl.href);
     const query = page.locator('#catalog-query');
     const category = page.locator('#catalog-category');
-    const worksheet = page.getByRole('checkbox', { name: 'S pracovním listem' });
+    assert.equal(await page.locator('#catalog-worksheet').count(), 0);
     const hamlet = page.getByRole('link', { name: /Hamlet/ });
     const romeo = page.getByRole('link', { name: /Romeo a Julie/ });
     await query.fill('shakespeare');
     await category.selectOption('0');
     assert.ok(await hamlet.isVisible());
     assert.ok(await romeo.isVisible());
-    await worksheet.check({ timeout: 5000 });
-    assert.equal(await hamlet.isVisible(), false);
     await romeo.press('Enter');
     await page.waitForURL(/\/cjl\/08-romeo-a-julie\//);
     await page.getByRole('link', { name: 'Procvičit na webu' }).press('Enter');
@@ -84,16 +82,12 @@ test('návrat z knihy obnoví všechny filtry katalogu', async () => {
     await page.locator('.inline-toc > summary').press('Enter');
     await page.locator('.inline-toc').getByRole('link', { name: 'Rozbor díla', exact: true }).press('Enter');
     assert.equal(new URL(page.url()).hash, '#rozbor-dila');
-    assert.equal(new URL(page.url()).searchParams.get('worksheet'), '1');
+    assert.equal(new URL(page.url()).searchParams.get('cat'), '0');
     await page.getByRole('link', { name: /Školní seznam literatury/ }).click();
     assert.equal(await query.inputValue(), 'shakespeare');
     assert.equal(await category.inputValue(), '0');
-    assert.ok(await worksheet.isChecked());
     assert.ok(await romeo.isVisible());
-    assert.equal(await hamlet.isVisible(), false);
-    await page.getByRole('button', { name: 'Zrušit filtr' }).click();
-    await worksheet.check();
-    assert.match(await page.locator('#catalog-status').innerText(), /Zobrazeno 24 z 97/);
+    assert.ok(await hamlet.isVisible());
 
     const printed = await page.evaluate(() => new Promise(resolve => {
       window.print = () => {
@@ -104,8 +98,9 @@ test('návrat z knihy obnoví všechny filtry katalogu', async () => {
       window.executePrint('all');
     }));
     assert.match(printed, /Zobrazeno 97 z 97/);
-    assert.ok(await worksheet.isChecked());
-    assert.match(await page.locator('#catalog-status').innerText(), /Zobrazeno 24 z 97/);
+    assert.equal(await query.inputValue(), 'shakespeare');
+    assert.equal(await category.inputValue(), '0');
+    assert.match(await page.locator('#catalog-status').innerText(), /Zobrazeno 2 z 97/);
   } finally {
     await page.close();
   }
@@ -119,7 +114,6 @@ test('filtrovaný katalog nezobrazuje prázdné tabulky ani neoznačuje skrytou 
     const tables = page.locator('.catalog-table:visible');
     const current = page.locator('.right-rail a[aria-current="location"]');
     await filter.fill('shakespeare');
-    await page.getByRole('checkbox', { name: 'S pracovním listem' }).check();
     assert.equal(await tables.count(), 1);
     await current.filter({ hasText: 'Světová a česká literatura do konce 18. století' }).waitFor({ timeout: 5000 });
 
